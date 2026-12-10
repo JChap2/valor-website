@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Valor Christian Church — Scottsdale, Arizona</title>
+<meta name="description" content="Valor Christian Church, Scottsdale Arizona. Weekend service Saturdays at 4:00 PM. Courageous Faith. Christ Centered. Kingdom Focused." />
+
+<!-- The mark in the browser tab, the colour of the browser chrome around the
+     page, and the card that appears when the link is pasted anywhere. -->
+<link rel="icon" href="valor-logo.png" />
+<link rel="apple-touch-icon" href="valor-logo.png" />
+<meta name="theme-color" content="#14100c" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Valor Christian Church" />
+<meta property="og:title" content="Valor Christian Church — Scottsdale, Arizona" />
+<meta property="og:description" content="Courageous Faith. Christ Centered. Kingdom Focused. Weekend service Saturdays at 4:00 PM." />
+<meta property="og:image" content="hero.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Valor Christian Church — Scottsdale, Arizona" />
+<meta name="twitter:description" content="Courageous Faith. Christ Centered. Kingdom Focused. Weekend service Saturdays at 4:00 PM." />
+<meta name="twitter:image" content="hero.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Lato:wght@300;400;700;900&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --gold:      oklch(72% .12 82);
+  --gold-hi:   oklch(84% .13 86);
+  --bronze:    oklch(58% .11 65);
+  --cream:     oklch(98.5% .012 88);
+  --sand:      oklch(88% .02 80);
+  --charcoal:  oklch(22% .014 60);
+  --deep:      oklch(16% .012 60);
+  --ink:       oklch(11% .01 60);
+  --serif: "Playfair Display", Georgia, serif;
+  --script: "Cormorant Garamond", Georgia, serif;
+  --sans: "Lato", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pad: clamp(1.25rem, 5vw, 6rem);
+  --rule: oklch(98.5% .012 88 / .14);
+  --hair: oklch(98.5% .012 88 / .065);
+}
+
+/* ───────── technical labels ───────── */
+.mono{
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.14em;
+  text-transform:uppercase; color:oklch(98.5% .012 88 / .42);
+}
+.ixlabel{
+  display:flex; align-items:baseline; gap:.8rem; margin:0 0 1.4rem;
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.16em; text-transform:uppercase;
+}
+.ixlabel b{ color:var(--gold); font-weight:500; }
+.ixlabel span{ color:oklch(98.5% .012 88 / .44); }
+.ixlabel::after{ content:""; flex:1; height:1px; background:var(--rule); transform:translateY(-.25em); }
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+section[id], div[id]{ scroll-margin-top:8.5rem; }
+.offsite{
+  margin:.9rem 0 0; font-family:var(--mono); font-size:.58rem;
+  letter-spacing:.14em; text-transform:uppercase; color:oklch(98.5% .012 88 / .38);
+}
+body{
+  margin:0; background:var(--ink); color:var(--cream);
+  font-family:var(--sans); font-weight:300; line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; }
+
+/* ───────── shared type ───────── */
+.eyebrow{
+  font-size:.66rem; letter-spacing:.42em; text-transform:uppercase;
+  color:var(--gold); font-weight:700; margin:0 0 1.1rem;
+}
+.display{
+  font-family:var(--serif); font-weight:700; line-height:1.02;
+  letter-spacing:-.02em; margin:0; text-wrap:balance;
+  font-size:clamp(2.1rem, 5.6vw, 4.6rem);
+}
+.display .it{ font-family:var(--script); font-style:italic; font-weight:400; }
+.lede{
+  font-size:clamp(1rem, 1.25vw, 1.16rem); line-height:1.75;
+  color:oklch(98.5% .012 88 / .74); max-width:56ch; font-weight:300;
+}
+.ref{
+  font-size:.6rem; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--gold); font-weight:700;
+}
+.section{ padding:clamp(5rem, 12vh, 10rem) var(--pad); position:relative; }
+.wrap{ max-width:1240px; margin:0 auto; }
+.rule{ height:1px; background:var(--rule); border:0; margin:0; }
+
+/* ───────── scroll reveal ───────── */
+[data-rise]{
+  opacity:0; transform:translate3d(0, 26px, 0);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+  transition-delay:var(--d, 0ms);
+}
+[data-rise].in{ opacity:1; transform:none; }
+/* word-by-word headline reveal */
+.sw{ display:inline-block; overflow:hidden; vertical-align:bottom; }
+.sw > i{
+  display:inline-block; font-style:inherit;
+  transform:translate3d(0,105%,0);
+  transition:transform .95s cubic-bezier(.16,1,.3,1);
+  transition-delay:var(--d, 0ms);
+}
+.in .sw > i, .sw.in > i{ transform:none; }
+
+/* ───────── progress + nav ───────── */
+#bar{
+  position:fixed; inset:0 auto auto 0; height:2px; width:100%;
+  transform:scaleX(0); transform-origin:0 50%; z-index:90;
+  background:linear-gradient(90deg, var(--bronze), var(--gold-hi));
+}
+#topnav{
+  position:fixed; inset:0 0 auto 0; z-index:80;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  column-gap:1rem; row-gap:.55rem; padding:.9rem var(--pad);
+  transition:background .5s, backdrop-filter .5s, border-color .5s;
+  border-bottom:1px solid transparent;
+}
+#topnav.stuck{
+  background:oklch(11% .01 60 / .82); backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom-color:var(--rule);
+}
+.brand{ display:flex; align-items:center; gap:.8rem; text-decoration:none; justify-self:start; }
+#navcta{ justify-self:end; }
+.brand img{ width:56px; height:56px; }
+.brand b{ font-family:var(--serif); font-size:1.15rem; letter-spacing:.14em; font-weight:700; }
+.brand span{ display:block; font-size:.55rem; letter-spacing:.3em; color:var(--gold); }
+@media (max-width:620px){ .brand img{ width:46px; height:46px; } .brand b{ font-size:1rem; } }
+#links{ display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap; justify-content:center; justify-self:center; }
+#links a{
+  font-size:.64rem; letter-spacing:.24em; text-transform:uppercase;
+  text-decoration:none; color:oklch(98.5% .012 88 / .62); position:relative; padding:.35rem 0;
+  transition:color .3s;
+  /* A menu label never breaks mid-word. Squeezed, "Plan Your Visit" was
+     splitting over four lines, left-aligned, which is what looked wrong. */
+  white-space:nowrap;
+}
+#links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:0 50%; transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+#links a:hover, #links a.active{ color:var(--cream); }
+#links a.active::after, #links a:hover::after{ transform:scaleX(1); }
+#navcta{ white-space:nowrap; }
+/* Tighter tracking buys roughly 100px, which keeps all eight labels on one
+   line down to about 1060px instead of 1280px. */
+@media (max-width:1280px){
+  #links{ gap:1.05rem; }
+  #links a{ font-size:.6rem; letter-spacing:.17em; }
+}
+/* Below that the menu cannot share the line with the mark and the button, so
+   the header becomes two rows — and then EVERYTHING sits on the centre line,
+   the mark and the button included. A centred menu under a mark pinned hard
+   left is the arrangement that looked wrong. The menu may run to a second
+   line of its own down here; it stays centred when it does. */
+@media (max-width:1060px){
+  /* The menu drops to row two and spans the full width there, so it centres
+     on the page's centre line and keeps its labels on one line for as long
+     as they fit. Shrink further and it runs to a second line, still centred. */
+  #navcta{ grid-column:3; }
+  #links{ grid-row:2; grid-column:1 / -1; }
+}
+@media (max-width:640px){ #links{ display:none; } }
+/* On a phone the header CTA wraps to two lines and crowds the mark — the
+   hero carries the same button a few hundred pixels below. */
+@media (max-width:620px){ #navcta{ display:none; } }
+
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.85rem 1.5rem; border-radius:999px; text-decoration:none;
+  font-size:.64rem; letter-spacing:.24em; text-transform:uppercase; font-weight:700;
+  border:1px solid var(--gold); color:var(--deep); background:var(--gold);
+  transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s, background .3s;
+  will-change:transform;
+}
+.btn:hover{ box-shadow:0 10px 40px oklch(72% .12 82 / .34); }
+.btn.ghost{ background:transparent; color:var(--cream); border-color:var(--rule); }
+.btn.ghost:hover{ border-color:var(--gold); color:var(--gold-hi); box-shadow:none; }
+.btn .ar{ transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.btn:hover .ar{ transform:translateX(4px); }
+
+/* ───────── HERO: scrubbed sunrise ───────── */
+/* Short tracks on purpose. A pinned section only reads as motion if one
+   swipe moves it a long way: at 260vh a wheel notch was worth 0.07 of the
+   sunrise and about 3px of travel, which looks like nothing happened. */
+#herotrack{ height:240vh; position:relative; }
+#herostage{
+  position:sticky; top:0; height:100svh; overflow:hidden;
+  display:grid; place-items:center;
+}
+.plate{
+  position:absolute; inset:-6%; width:112%; height:112%;
+  object-fit:cover; object-position:50% 46%; will-change:transform, opacity, filter;
+}
+.plate[data-f="1"], .plate[data-f="2"], .plate[data-f="3"]{ opacity:0; }
+#bloom{
+  position:absolute; inset:-10%; width:120%; height:120%;
+  object-fit:cover; object-position:50% 46%;
+  filter:blur(46px) saturate(1.5); mix-blend-mode:screen;
+  opacity:0; pointer-events:none; will-change:transform, opacity;
+}
+#rays{
+  position:absolute; left:50%; top:37%; width:200vmax; height:200vmax;
+  transform:translate(-50%,-50%); pointer-events:none; opacity:0; mix-blend-mode:screen;
+  background:conic-gradient(from 0deg,
+    transparent 0deg, oklch(84% .13 86 / .30) 2deg, transparent 5deg,
+    transparent 16deg, oklch(84% .13 86 / .20) 18deg, transparent 22deg,
+    transparent 40deg, oklch(84% .13 86 / .26) 42deg, transparent 46deg,
+    transparent 64deg, oklch(84% .13 86 / .16) 66deg, transparent 70deg,
+    transparent 90deg, oklch(84% .13 86 / .24) 92deg, transparent 96deg,
+    transparent 120deg, oklch(84% .13 86 / .18) 122deg, transparent 126deg,
+    transparent 150deg, oklch(84% .13 86 / .22) 152deg, transparent 156deg,
+    transparent 360deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 16%, transparent 56%);
+          mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 16%, transparent 56%);
+}
+#hscrim{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, oklch(11% .01 60 / .72) 0%, transparent 26%, transparent 52%, oklch(11% .01 60 / .86) 100%),
+    radial-gradient(ellipse 70% 52% at 50% 56%, oklch(11% .01 60 / .5), transparent 70%);
+}
+#herocopy{
+  position:relative; z-index:3; text-align:center;
+  padding:0 var(--pad); max-width:1000px; will-change:transform, opacity;
+}
+#herocopy h1{
+  font-family:var(--serif); font-weight:900; margin:0;
+  font-size:clamp(2.3rem, 7.4vw, 5.9rem); line-height:.96; letter-spacing:-.025em;
+  text-shadow:0 2px 40px oklch(11% .01 60 / .85);
+}
+#herocopy h1 .it{ font-family:var(--script); font-style:italic; font-weight:400; display:block; }
+#herocopy p{
+  margin:1.5rem auto 0; max-width:50ch; color:oklch(98.5% .012 88 / .82);
+  text-shadow:0 1px 20px oklch(11% .01 60 / .9);
+}
+.herobtns{ display:flex; gap:.7rem; justify-content:center; flex-wrap:wrap; margin-top:2.2rem; }
+#hint{
+  position:absolute; left:50%; bottom:2.2rem; transform:translateX(-50%);
+  z-index:4; font-size:.55rem; letter-spacing:.42em; text-transform:uppercase;
+  color:oklch(98.5% .012 88 / .5); display:grid; justify-items:center; gap:.6rem;
+}
+#hint i{ display:block; width:1px; height:40px; background:linear-gradient(var(--gold), transparent); animation:drop 2.4s ease-in-out infinite; }
+@keyframes drop{ 0%,100%{ transform:scaleY(.3); transform-origin:50% 0; opacity:.4 } 50%{ transform:scaleY(1); opacity:1 } }
+
+/* ───────── live service bar ───────── */
+#livebar{
+  position:relative; z-index:5; margin-top:-1px;
+  background:linear-gradient(180deg, oklch(16% .012 60), oklch(13% .011 60));
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:1.6rem var(--pad);
+}
+#livebar .in{
+  max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap;
+  align-items:center; justify-content:space-between; gap:1.4rem;
+}
+.livelabel{ display:flex; align-items:center; gap:.7rem; }
+.pulse{ width:7px; height:7px; border-radius:50%; background:var(--gold); position:relative; flex:none; }
+.pulse::after{
+  content:""; position:absolute; inset:-5px; border-radius:50%;
+  border:1px solid var(--gold); animation:ping 2.4s ease-out infinite;
+}
+@keyframes ping{ 0%{ transform:scale(.5); opacity:.9 } 100%{ transform:scale(1.9); opacity:0 } }
+#cd{ display:flex; gap:1.1rem; }
+#cd div{ text-align:center; min-width:58px; }
+#cd b{
+  display:block; font-family:var(--serif); font-size:clamp(1.5rem,3vw,2.1rem);
+  font-weight:700; line-height:1; font-variant-numeric:tabular-nums; color:var(--cream);
+}
+#cd span{ font-size:.5rem; letter-spacing:.26em; text-transform:uppercase; color:oklch(98.5% .012 88 / .5); }
+#nextmeta{ font-size:.82rem; color:oklch(98.5% .012 88 / .68); }
+#nextmeta b{ color:var(--gold-hi); font-weight:700; }
+
+/* ───────── cards / grids ───────── */
+.grid{ display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+.g2{ grid-template-columns:repeat(2,1fr); }
+.g3{ grid-template-columns:repeat(3,1fr); }
+.g4{ grid-template-columns:repeat(4,1fr); }
+.cell{ background:var(--ink); padding:clamp(1.5rem,3vw,2.6rem); }
+.cell h3{ font-family:var(--serif); font-size:1.28rem; margin:.1rem 0 .6rem; font-weight:700; }
+.cell p{ margin:0; font-size:.92rem; color:oklch(98.5% .012 88 / .68); line-height:1.7; }
+.cell .more{
+  display:inline-flex; gap:.5rem; margin-top:1.1rem; text-decoration:none;
+  font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700;
+}
+.cell .more .ar{ transition:transform .3s; }
+.cell:hover .more .ar{ transform:translateX(4px); }
+@media (max-width:900px){ .g3,.g4{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px){ .g2,.g3,.g4{ grid-template-columns:1fr; } }
+
+/* schedule list */
+.sched{ list-style:none; margin:0; padding:0; }
+.sched li{
+  display:grid; grid-template-columns:7.5rem 1fr auto; gap:1.2rem; align-items:center;
+  padding:1.15rem 0; border-bottom:1px solid var(--rule);
+}
+.sched .dt{ font-family:var(--serif); font-size:1.02rem; font-weight:700; }
+.sched .dt small{ display:block; font-family:var(--sans); font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.sched .nm{ font-size:.95rem; }
+.sched .nm em{ display:block; font-style:normal; font-size:.78rem; color:oklch(98.5% .012 88 / .55); }
+.sched .lc{ font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:oklch(98.5% .012 88 / .62); white-space:nowrap; }
+.sched li.off{ opacity:.42; }
+.sched li.off .lc{ color:var(--bronze); }
+.tag{
+  display:inline-block; font-size:.5rem; letter-spacing:.22em; text-transform:uppercase;
+  font-weight:700; padding:.22rem .55rem; border-radius:999px;
+  background:oklch(72% .12 82 / .16); color:var(--gold-hi); border:1px solid oklch(72% .12 82 / .32);
+  margin-left:.5rem; vertical-align:middle;
+}
+@media (max-width:620px){
+  .sched li{ grid-template-columns:5.5rem 1fr; }
+  .sched .lc{ grid-column:2; }
+}
+
+/* ───────── pinned VALOR ───────── */
+.valtrack{ height:300vh; position:relative; }
+#valstage{ position:sticky; top:0; height:100svh; overflow:hidden; display:grid; place-items:center; }
+#valpanels{ position:absolute; inset:0; will-change:transform; }
+#valletter{
+  position:absolute; font-family:var(--serif); font-weight:900;
+  font-size:min(78vh, 62vw); line-height:1; color:oklch(72% .12 82 / .12);
+  user-select:none; pointer-events:none; will-change:transform, opacity;
+}
+.valpanel{
+  position:absolute; inset:0; display:grid; place-content:center;
+  text-align:center; padding:0 var(--pad);
+  opacity:0; will-change:transform, opacity;
+}
+.valpanel > *{ max-width:44ch; margin-inline:auto; }
+.valpanel h3{
+  font-family:var(--serif); font-size:clamp(2rem,6vw,3.8rem); margin:0 0 1rem;
+  font-weight:700; letter-spacing:-.02em;
+}
+.valpanel p{ margin:0 auto 1.3rem; max-width:44ch; color:oklch(98.5% .012 88 / .76); }
+#valdots{ position:absolute; right:var(--pad); top:50%; transform:translateY(-50%); display:grid; gap:.9rem; }
+#valdots i{
+  display:block; width:7px; height:7px; border-radius:50%;
+  background:oklch(98.5% .012 88 / .2); transition:background .4s, transform .4s;
+}
+#valdots i.on{ background:var(--gold); transform:scale(1.5); }
+@media (max-width:760px){ #valdots{ display:none; } }
+
+/* ───────── exploded blueprint ───────── */
+.bptrack{ height:240vh; position:relative; }
+#bpstage{ position:sticky; top:0; height:100svh; overflow:hidden; }
+#bpcanvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+#bphead{
+  position:absolute; left:var(--pad); top:clamp(5rem,12vh,8rem); z-index:3;
+  max-width:min(30ch, 42vw); pointer-events:none;
+}
+#bphead h2{
+  font-family:var(--sans); font-weight:900; text-transform:uppercase;
+  font-size:clamp(1.6rem,3.6vw,3rem); line-height:.96; letter-spacing:-.02em; margin:0;
+}
+#bphead h2 em{ display:block; font-style:normal; color:var(--gold); }
+#bphead p{ margin:1.2rem 0 0; font-size:.9rem; color:oklch(98.5% .012 88 / .62); max-width:34ch; }
+#bpread{
+  position:absolute; right:var(--pad); bottom:clamp(2.5rem,7vh,5rem); z-index:3;
+  text-align:right; font-family:var(--mono); font-size:.58rem; letter-spacing:.14em;
+  text-transform:uppercase; color:oklch(98.5% .012 88 / .4); line-height:2; pointer-events:none;
+}
+#bpread b{ color:var(--gold); font-weight:500; font-variant-numeric:tabular-nums; }
+#bpparts{
+  position:absolute; left:var(--pad); bottom:clamp(2.5rem,7vh,5rem); z-index:3;
+  display:grid; gap:.45rem; pointer-events:none;
+}
+#bpparts div{
+  display:flex; align-items:center; gap:.7rem; font-family:var(--mono);
+  font-size:.58rem; letter-spacing:.14em; text-transform:uppercase;
+  color:oklch(98.5% .012 88 / .3); transition:color .4s;
+}
+#bpparts div.on{ color:var(--cream); }
+#bpparts div.on u{ background:var(--gold); }
+#bpparts u{ width:14px; height:1px; background:oklch(98.5% .012 88 / .3); display:block; transition:background .4s; }
+@media (max-width:760px){
+  #bphead{ max-width:none; right:var(--pad); }
+  #bpparts{ display:none; }
+}
+
+/* ───────── beliefs accordion ───────── */
+.acc{ border-top:1px solid var(--rule); }
+.acc details{ border-bottom:1px solid var(--rule); }
+.acc summary{
+  list-style:none; cursor:pointer; padding:1.4rem 0; display:flex;
+  align-items:center; justify-content:space-between; gap:1.5rem;
+  font-family:var(--serif); font-size:clamp(1.05rem,2vw,1.42rem); font-weight:700;
+  transition:color .3s;
+}
+.acc summary::-webkit-details-marker{ display:none; }
+.acc summary:hover{ color:var(--gold-hi); }
+.acc .ix{ font-family:var(--sans); font-size:.56rem; letter-spacing:.2em; color:var(--gold); font-weight:700; }
+.acc .pm{ flex:none; width:18px; height:18px; position:relative; }
+.acc .pm::before, .acc .pm::after{
+  content:""; position:absolute; inset:50% 0 auto 0; height:1px; background:var(--gold);
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+.acc .pm::after{ transform:rotate(90deg); }
+.acc details[open] .pm::after{ transform:rotate(0deg); }
+.acc .body{ overflow:hidden; }
+.acc .body > div{ padding:0 0 1.6rem; max-width:72ch; }
+.acc .body p{ margin:0 0 .9rem; color:oklch(98.5% .012 88 / .72); font-size:.95rem; }
+.acc .body .cite{ font-size:.72rem; color:var(--gold); letter-spacing:.06em; }
+.acc .body .because{
+  margin-top:.9rem; padding-left:1rem; border-left:1px solid oklch(72% .12 82 / .4);
+  font-family:var(--script); font-style:italic; font-size:1.06rem; color:oklch(98.5% .012 88 / .84);
+}
+
+/* ───────── media band ───────── */
+.band{ position:relative; min-height:68vh; display:grid; place-items:center; overflow:hidden; text-align:center; }
+.band img{
+  position:absolute; inset:-12% 0; width:100%; height:124%; object-fit:cover;
+  will-change:transform; z-index:0;
+}
+.band .vl{ position:absolute; inset:0; background:oklch(11% .01 60 / .62); z-index:1; }
+.band .ct{ position:relative; z-index:2; padding:5rem var(--pad); max-width:820px; }
+
+.split{ display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:center; }
+.split .ph{ position:relative; overflow:hidden; border:1px solid var(--rule); aspect-ratio:4/3; }
+.split .ph img{ width:100%; height:100%; object-fit:cover; will-change:transform; }
+@media (max-width:860px){ .split{ grid-template-columns:1fr; } }
+
+/* marquee */
+.mq{ overflow:hidden; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:1.5rem 0; }
+.mq div{ display:flex; gap:3.5rem; width:max-content; animation:slide 38s linear infinite; }
+.mq span{
+  font-family:var(--serif); font-size:clamp(1.1rem,2.4vw,1.9rem); font-weight:700;
+  color:oklch(98.5% .012 88 / .3); white-space:nowrap; display:flex; align-items:center; gap:3.5rem;
+}
+.mq span::after{ content:"◆"; font-size:.5em; color:var(--gold); }
+@keyframes slide{ to{ transform:translateX(-50%); } }
+
+/* footer */
+footer{ background:var(--deep); border-top:1px solid var(--rule); padding:clamp(3.5rem,8vh,6rem) var(--pad) 2rem; }
+.fgrid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2.5rem; max-width:1240px; margin:0 auto; }
+.fgrid h4{ font-size:.56rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; font-weight:700; }
+.fgrid a, .fgrid p{ font-size:.88rem; color:oklch(98.5% .012 88 / .66); text-decoration:none; margin:0 0 .55rem; display:block; transition:color .3s; }
+.fgrid a:hover{ color:var(--gold-hi); }
+.fbot{
+  max-width:1240px; margin:3rem auto 0; padding-top:1.5rem; border-top:1px solid var(--rule);
+  display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between;
+  font-size:.72rem; color:oklch(98.5% .012 88 / .44);
+}
+@media (max-width:860px){ .fgrid{ grid-template-columns:1fr 1fr; } }
+
+/* ───────── automation panel ───────── */
+#auto{
+  position:fixed; right:1rem; bottom:1rem; z-index:95; width:min(340px, calc(100vw - 2rem));
+  background:oklch(13% .011 60 / .94); backdrop-filter:blur(18px);
+  border:1px solid oklch(72% .12 82 / .34); border-radius:14px;
+  box-shadow:0 24px 70px oklch(0% 0 0 / .6); overflow:hidden;
+  /* --collapsed is measured from the header at runtime, so the closed panel
+     shows the header and nothing else whatever the font does. */
+  transform:translateY(calc(100% - var(--collapsed, 46px)));
+  transition:transform .6s cubic-bezier(.16,1,.3,1);
+}
+#auto.open{ transform:none; }
+#autohead{
+  display:flex; align-items:center; gap:.6rem; padding:.85rem 1rem; cursor:pointer;
+  font-size:.58rem; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--gold);
+  background:none; border:0; width:100%; text-align:left;
+}
+#autohead .ch{ margin-left:auto; transition:transform .5s; }
+#auto.open #autohead .ch{ transform:rotate(180deg); }
+#autobody{ padding:0 1rem 1rem; }
+#autobody .note{ font-size:.74rem; color:oklch(98.5% .012 88 / .6); line-height:1.6; margin:0 0 1rem; }
+.fld{ margin-bottom:.8rem; }
+.fld label{ display:block; font-size:.52rem; letter-spacing:.22em; text-transform:uppercase; color:oklch(98.5% .012 88 / .5); margin-bottom:.3rem; font-weight:700; }
+.fld input{
+  width:100%; padding:.52rem .65rem; border-radius:7px; font-size:.84rem;
+  background:oklch(18% .012 60); border:1px solid var(--rule); color:var(--cream);
+}
+.fld input:focus{ outline:none; border-color:var(--gold); }
+.sw2{ display:flex; align-items:center; gap:.6rem; font-size:.8rem; color:oklch(98.5% .012 88 / .78); cursor:pointer; margin-bottom:.8rem; }
+.sw2 input{ accent-color:var(--gold); width:16px; height:16px; }
+#autostat{
+  font-size:.68rem; color:var(--gold-hi); border-top:1px solid var(--rule);
+  padding-top:.7rem; margin-top:.2rem; line-height:1.6;
+}
+#autostat b{ font-variant-numeric:tabular-nums; }
+
+/* ───────── plan your visit, on our own page ───────── */
+.visitform{
+  margin-top:3.5rem; border:1px solid var(--rule); border-radius:16px;
+  background:linear-gradient(180deg, oklch(15% .012 60), oklch(12.5% .011 60));
+  padding:clamp(1.6rem, 3.5vw, 2.8rem); position:relative; overflow:hidden;
+}
+.visitform::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:2px;
+  background:linear-gradient(90deg, var(--bronze), var(--gold-hi), transparent);
+}
+.vgrid{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.4rem; }
+@media (max-width:700px){ .vgrid{ grid-template-columns:1fr; } }
+.vf{ display:flex; flex-direction:column; min-width:0; }
+.vwide{ grid-column:1 / -1; }
+.vf label{
+  font-size:.52rem; letter-spacing:.22em; text-transform:uppercase; font-weight:700;
+  color:oklch(98.5% .012 88 / .55); margin-bottom:.45rem;
+}
+.vf label i{ font-style:normal; color:oklch(98.5% .012 88 / .3); letter-spacing:.14em; }
+.vf input, .vf select, .vf textarea{
+  width:100%; padding:.75rem .85rem; border-radius:9px; font:inherit; font-size:.92rem;
+  background:oklch(18% .012 60); border:1px solid var(--rule); color:var(--cream);
+  transition:border-color .3s, box-shadow .3s;
+}
+.vf textarea{ resize:vertical; min-height:5.2rem; }
+.vf input:focus, .vf select:focus, .vf textarea:focus{
+  outline:none; border-color:var(--gold); box-shadow:0 0 0 3px oklch(72% .12 82 / .14);
+}
+.vf em{
+  font-style:normal; font-family:var(--mono); font-size:.56rem; letter-spacing:.12em;
+  text-transform:uppercase; color:oklch(66% .16 28); margin-top:0;
+  max-height:0; opacity:0; overflow:hidden; transition:max-height .3s, opacity .3s, margin-top .3s;
+}
+.vf.bad input, .vf.bad select{ border-color:oklch(55% .16 28); }
+.vf.bad em{ max-height:2.4rem; opacity:1; margin-top:.4rem; }
+.verr{
+  margin-top:1.1rem; padding:.85rem 1rem; border-radius:.5rem;
+  border:1px solid oklch(55% .16 28 / .5); background:oklch(55% .16 28 / .08);
+  font-size:.95rem; line-height:1.55;
+}
+.verr a{ color:inherit; text-decoration:underline; }
+.vact{ display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1.7rem; align-items:center; }
+.vprivacy{ margin:1.1rem 0 0; font-size:.76rem; color:oklch(98.5% .012 88 / .45); max-width:54ch; }
+#vdone{ text-align:center; padding:.6rem 0 .3rem; }
+#vdone .tick{
+  width:54px; height:54px; margin:0 auto 1.3rem; border-radius:50%;
+  border:1px solid var(--gold); display:grid; place-items:center;
+  color:var(--gold); font-size:1.5rem; line-height:1;
+  animation:popin .7s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes popin{ from{ transform:scale(.4); opacity:0 } to{ transform:none; opacity:1 } }
+#vdone h3{ font-family:var(--serif); font-size:clamp(1.6rem,4vw,2.4rem); margin:0 0 .7rem; font-weight:700; }
+#vdone .lede{ margin:0 auto; max-width:46ch; }
+#vdone .seat{
+  display:inline-grid; gap:.35rem; margin:1.6rem auto 0; padding:1.1rem 1.7rem;
+  border:1px solid var(--rule); border-radius:12px; background:oklch(18% .012 60 / .65);
+}
+#vdone .seat b{ font-family:var(--serif); font-size:1.2rem; color:var(--gold-hi); font-weight:700; }
+#vdone .seat span{ font-size:.82rem; color:oklch(98.5% .012 88 / .66); }
+#vdone .after{ margin:1.5rem auto 0; max-width:48ch; color:oklch(98.5% .012 88 / .7); font-size:.9rem; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  [data-rise]{ opacity:1 !important; transform:none !important; }
+  .sw > i{ transform:none !important; }
+  #herotrack{ height:100svh; }
+  .valtrack{ height:auto; }
+  #valstage{ position:static; height:auto; display:block; padding:4rem 0; }
+  #valpanels{ position:static; transform:none !important; }
+  .valpanel{ position:static; opacity:1 !important; transform:none !important; margin:0 auto 3rem; }
+  #valletter{ display:none; }
+}
+
+/* loader */
+#load{
+  position:fixed; inset:0; z-index:200; background:var(--ink);
+  display:grid; place-items:center; gap:1.2rem; transition:opacity .9s ease, visibility .9s;
+}
+#load.done{ opacity:0; visibility:hidden; }
+#load img{ width:56px; opacity:.9; animation:breathe 2.6s ease-in-out infinite; }
+@keyframes breathe{ 0%,100%{ opacity:.45 } 50%{ opacity:1 } }
+#load .trk{ width:160px; height:1px; background:var(--rule); overflow:hidden; }
+#load .trk i{ display:block; height:100%; width:0%; background:var(--gold); transition:width .4s; }
+#load small{ font-size:.52rem; letter-spacing:.34em; text-transform:uppercase; color:oklch(98.5% .012 88 / .4); }
+</style>
+</head>
+<body>
+
+<div id="load">
+  <img src="valor-logo.png" alt="" />
+  <div class="trk"><i></i></div>
+  <small>Preparing</small>
+</div>
+
+<div id="bar"></div>
+
+<nav id="topnav">
+  <a class="brand" href="#top">
+    <img src="valor-logo.png" alt="Valor Christian Church" />
+    <span><b>VALOR</b><span>Christian Church</span></span>
+  </a>
+  <div id="links">
+    <a href="#visit">Plan Your Visit</a>
+    <a href="#about">About</a>
+    <a href="#kids">Valor Kids</a>
+    <a href="#mission">Mission</a>
+    <a href="#values">Values</a>
+    <a href="#beliefs">Beliefs</a>
+    <a href="#messages">Messages</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn" id="navcta" href="#visit">Plan Your Visit <span class="ar">→</span></a>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<span id="top"></span>
+<div id="herotrack">
+  <div id="herostage">
+    <img class="plate" data-f="0" src="frame-night.jpg" alt="A weathered wooden cross on a Sonoran desert summit before dawn" />
+    <img class="plate" data-f="1" src="frame-firstlight.jpg" alt="" aria-hidden="true" />
+    <img class="plate" data-f="2" src="hero.jpg" alt="" aria-hidden="true" />
+    <img class="plate" data-f="3" src="frame-golden.jpg" alt="" aria-hidden="true" />
+    <img id="bloom" src="hero.jpg" alt="" aria-hidden="true" />
+    <div id="rays"></div>
+    <div id="hscrim"></div>
+
+    <div id="herocopy">
+      <h1 data-split>Courageous Faith.<span class="it">Christ Centered.</span>Kingdom Focused.</h1>
+      <p data-bind="church.mission_short"></p>
+      <div class="herobtns">
+        <a class="btn" href="#visit">Plan Your Visit <span class="ar">→</span></a>
+        <a class="btn ghost" data-link="youtube" target="_blank" rel="noopener">Watch Messages</a>
+        <a class="btn ghost" data-link="prayer" target="_blank" rel="noopener">Request Prayer</a>
+      </div>
+    </div>
+
+    <div id="hint"><i></i><span>Scroll</span></div>
+  </div>
+</div>
+
+<!-- ══════════ LIVE SERVICE BAR ══════════ -->
+<div id="livebar">
+  <div class="in">
+    <div class="livelabel">
+      <span class="pulse"></span>
+      <div>
+        <div class="eyebrow" style="margin:0 0 .25rem">Next Gathering</div>
+        <div id="nextmeta">—</div>
+      </div>
+    </div>
+    <div id="cd">
+      <div><b data-cd="d">0</b><span>Days</span></div>
+      <div><b data-cd="h">0</b><span>Hrs</span></div>
+      <div><b data-cd="m">0</b><span>Min</span></div>
+      <div><b data-cd="s">0</b><span>Sec</span></div>
+    </div>
+    <a class="btn ghost" href="#visit">Plan Your Visit <span class="ar">→</span></a>
+  </div>
+</div>
+
+<!-- ══════════ THIS WEEKEND / SCHEDULE ══════════ -->
+<section class="section" id="weekend">
+  <div class="wrap">
+    <div data-rise>
+      <p class="eyebrow">This Season</p>
+      <h2 class="display" data-split>What's <span class="it">coming up</span></h2>
+      <p class="lede" style="margin-top:1.2rem">Every date below is generated from the church record — service times, locations and seasonal changes come from one place and appear everywhere at once.</p>
+    </div>
+    <ul class="sched" id="schedlist" data-rise style="margin-top:3rem"></ul>
+    <p id="schednote" class="ref" style="margin-top:1.4rem"></p>
+  </div>
+</section>
+
+<!-- ══════════ ANNOUNCEMENTS ══════════ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g2" id="annlist" data-rise></div>
+  </div>
+</section>
+
+<!-- ══════════ PLAN YOUR VISIT ══════════ -->
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="split">
+      <div data-rise>
+        <p class="eyebrow">First Time?</p>
+        <h2 class="display" data-split>Welcome <span class="it">home.</span></h2>
+        <p class="lede" style="margin-top:1.3rem">
+          You don't need to dress up, know anyone, or know the Bible. Come as you are —
+          we'll save you a seat and help you find your way.
+        </p>
+        <div class="herobtns" style="justify-content:flex-start; margin-top:1.8rem">
+          <a class="btn" href="#seat">Save Me a Seat <span class="ar">→</span></a>
+          <a class="btn ghost" data-link="map" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <div class="ph" data-rise data-parallax>
+        <img src="road.jpg" alt="A desert road at dawn leading toward the mountains outside Scottsdale" />
+      </div>
+    </div>
+
+    <div class="grid g4" data-rise style="margin-top:3.5rem">
+      <div class="cell"><h3>When to arrive</h3><p>Doors open 20 minutes early. Come a little before <span data-bind="church.weekend_time_short"></span> and grab coffee — nobody will rush you.</p></div>
+      <div class="cell"><h3>How long</h3><p>About 75 minutes. Worship, a message straight from Scripture, and prayer. You'll be out by <span data-bind="church.weekend_end"></span>.</p></div>
+      <div class="cell"><h3>What to wear</h3><p>Whatever you're comfortable in. Jeans, boots, shorts in July — there is no dress code here.</p></div>
+      <div class="cell"><h3>Your kids</h3><p>Valor Kids runs during the service with checked-in, background-screened volunteers. <a class="more" href="#kids">See Valor Kids <span class="ar">→</span></a></p></div>
+    </div>
+
+    <div class="visitform" id="seat" data-rise>
+      <form id="vform" novalidate>
+        <p class="eyebrow" style="margin:0 0 .5rem">Save Me a Seat</p>
+        <p class="vprivacy" style="margin:0 0 1.8rem">
+          Tell us you're coming and someone will be watching for you at the door.
+        </p>
+        <div class="vgrid">
+          <div class="vf">
+            <label for="v-name">Your name</label>
+            <input id="v-name" name="name" autocomplete="name" />
+            <em></em>
+          </div>
+          <div class="vf">
+            <label for="v-email">Email</label>
+            <input id="v-email" name="email" type="email" autocomplete="email" inputmode="email" />
+            <em></em>
+          </div>
+          <div class="vf">
+            <label for="v-phone">Phone <i>optional</i></label>
+            <input id="v-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            <em></em>
+          </div>
+          <div class="vf">
+            <label for="v-when">Which gathering</label>
+            <select id="v-when" name="when"></select>
+            <em></em>
+          </div>
+          <div class="vf">
+            <label for="v-kids">Bringing children</label>
+            <select id="v-kids" name="kids">
+              <option value="none">No children this time</option>
+              <option value="1">1 child</option>
+              <option value="2">2 children</option>
+              <option value="3">3 children</option>
+              <option value="4+">4 or more</option>
+            </select>
+          </div>
+          <div class="vf">
+            <label for="v-heard">How you heard of us <i>optional</i></label>
+            <select id="v-heard" name="heard">
+              <option value="">—</option>
+              <option>A friend or family member</option>
+              <option>Drove past</option>
+              <option>Search or social</option>
+              <option>The Valor app</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="vf vwide">
+            <label for="v-note">Anything we should know <i>optional</i></label>
+            <textarea id="v-note" name="note" rows="3" placeholder="Mobility, a prayer request, a question — whatever is useful."></textarea>
+          </div>
+        </div>
+        <div class="vact">
+          <button class="btn" type="submit">Save My Seat <span class="ar">→</span></button>
+          <a class="btn ghost" data-link="map" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+        <p class="verr" id="verr" hidden role="alert"></p>
+        <p class="vprivacy">
+          We use this to look for you on the day. Your details stay with the church — no list, no mailing, nothing sold.
+        </p>
+      </form>
+      <div id="vdone" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPLODED BLUEPRINT ══════════ -->
+<div class="bptrack" id="blueprint">
+  <div id="bpstage">
+    <canvas id="bpcanvas"></canvas>
+    <div id="bphead">
+      <p class="ixlabel"><b>02</b> <span>Assembly</span></p>
+      <h2>Built on<em>one thing.</em></h2>
+      <p>Two beams, a lap joint, a peg and a footing. Strip the church of everything else
+         and this is what is left holding it up.</p>
+    </div>
+    <div id="bpparts"></div>
+    <div id="bpread">
+      <div>Assembly <b id="bppct">0%</b></div>
+      <div>Rotation <b id="bprot">0.0°</b></div>
+      <div>Components <b id="bpn">5</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT VALOR ══════════ -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:clamp(4rem,9vh,7rem)" />
+    <div class="split">
+      <div class="ph" data-rise data-parallax>
+        <img src="bible.jpg" alt="An open Bible on weathered desert wood in early morning light" />
+      </div>
+      <div data-rise>
+        <p class="eyebrow">About Valor</p>
+        <h2 class="display" data-split>A church with <span class="it">a spine.</span></h2>
+        <p class="lede" style="margin-top:1.3rem">
+          Valor Christian Church is a Scottsdale congregation built on a simple conviction:
+          that the Word of God is true, that it still speaks, and that a church which softens it
+          to keep people comfortable has stopped being useful to them.
+        </p>
+        <p class="lede" style="margin-top:1rem">
+          We meet Saturday afternoons. We teach straight through Scripture. We pray for each other
+          by name. And we send people back into Monday knowing what they believe and why.
+        </p>
+        <p class="lede" style="margin-top:1rem">
+          The name is the plan. <b style="color:var(--gold-hi); font-weight:700">Valor</b> — courage under
+          pressure, allegiance that costs something, obedience when it would be easier not to.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid g4" data-rise style="margin-top:3.5rem">
+      <div class="cell"><h3>Know Jesus Relationally</h3><p>Not a system of rules — a person you can actually know.</p></div>
+      <div class="cell"><h3>Make Disciples</h3><p>Everyone is learning, and everyone is teaching someone.</p></div>
+      <div class="cell"><h3>Obey God Fully</h3><p>Partial obedience has another name. We don't use it here.</p></div>
+      <div class="cell"><h3>Go With God Boldly</h3><p>Out the door, into Scottsdale, without flinching.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VALOR KIDS ══════════ -->
+<section class="section" id="kids" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:clamp(4rem,9vh,7rem)" />
+    <div class="split">
+      <div data-rise>
+        <p class="eyebrow">Valor Kids</p>
+        <h2 class="display" data-split>Their faith, <span class="it">not a copy of yours.</span></h2>
+        <p class="lede" style="margin-top:1.3rem">
+          Valor Kids meets during the weekend service. Children hear the same Scripture the adults
+          are hearing, taught at their level — so the conversation keeps going in the car on the way home.
+        </p>
+        <ul class="sched" style="margin-top:1.8rem">
+          <li><span class="dt">Ages<small>Range</small></span><span class="nm">Walking through 5th grade<em>Youth meets separately — ask at the welcome table</em></span><span class="lc">During Service</span></li>
+          <li><span class="dt">Check-in<small>Safety</small></span><span class="nm">Secure check-in and matching pickup tag<em>Every volunteer is background-screened</em></span><span class="lc">20 Min Early</span></li>
+          <li><span class="dt">First Time<small>Parents</small></span><span class="nm">Come to the Valor Kids table and we'll walk you through it<em>You'll be paged if your child needs you</em></span><span class="lc">We'll Help</span></li>
+        </ul>
+        <div class="herobtns" style="justify-content:flex-start; margin-top:1.8rem">
+          <a class="btn" href="#seat">Register Your Child <span class="ar">→</span></a>
+        </div>
+      </div>
+      <div class="ph" data-rise data-parallax>
+        <img src="kids.jpg" alt="A bright, sunlit children's classroom set up with low tables and small chairs" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TUESDAY NIGHTS -->
+<section class="section" id="discipleship" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:clamp(4rem,9vh,7rem)" />
+    <div data-rise>
+      <p class="eyebrow">Tuesday Nights</p>
+      <h2 class="display" data-split>Four rooms, <span class="it">one Word.</span></h2>
+      <p class="lede" style="margin-top:1.3rem; max-width:64ch">
+        Valor Discipleship Night splits the church into four rooms and puts the same Scripture in front
+        of all of them. Everyone goes home with something to talk about on the way.
+      </p>
+      <p id="dnnote" class="ref" style="margin-top:1.1rem"></p>
+    </div>
+    <div class="grid g4" data-rise style="margin-top:3.2rem">
+      <div class="cell"><h3>Men of Valor</h3><p>Men in the Word together, sharpening each other and praying for each other by name.</p></div>
+      <div class="cell"><h3>Women of Valor</h3><p>Women studying Scripture side by side, carrying each other&rsquo;s weeks with them.</p></div>
+      <div class="cell"><h3>Valor Youth</h3><p>Teenagers taught at their level, with room to ask the questions they are actually asking.</p></div>
+      <div class="cell"><h3>Valor Kids</h3><p>The same Scripture as the grown-ups, at their level. <a class="more" href="#kids">See Valor Kids <span class="ar">&rarr;</span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MISSION BAND ══════════ -->
+<section class="band" id="mission">
+  <img src="frame-golden.jpg" alt="" data-parallax-band />
+  <div class="vl"></div>
+  <div class="ct">
+    <p class="eyebrow" data-rise>Our Mission</p>
+    <h2 class="display" data-split style="font-size:clamp(1.8rem,4.4vw,3.4rem)">
+      To lead people into a growing relationship with <span class="it">Jesus Christ.</span>
+    </h2>
+    <p class="lede" data-rise style="margin:1.5rem auto 0; text-align:center" data-bind="church.mission"></p>
+  </div>
+</section>
+
+<!-- ══════════ VISION ══════════ -->
+<section class="section">
+  <div class="wrap" style="max-width:860px; text-align:center">
+    <p class="eyebrow" data-rise>Our Vision</p>
+    <h2 class="display" data-split>We preach the Word boldly. <span class="it">We serve humbly.</span></h2>
+    <p class="lede" data-rise style="margin:1.6rem auto 0" data-bind="church.vision"></p>
+    <p data-rise style="margin-top:2rem; font-family:var(--script); font-style:italic; font-size:clamp(1.3rem,3vw,2rem); color:var(--gold-hi)">
+      Our allegiance is to God and God alone.
+    </p>
+  </div>
+</section>
+
+<div class="mq"><div id="mqtrack"></div></div>
+
+<!-- ══════════ PINNED VALOR VALUES ══════════ -->
+<div id="values" class="valtrack">
+  <div id="valstage">
+    <div id="valletter">V</div>
+    <div id="valdots"></div>
+    <div id="valpanels"></div>
+  </div>
+</div>
+
+<!-- ══════════ JOSHUA ══════════ -->
+<section class="band" style="min-height:76vh">
+  <img src="hero.jpg" alt="" data-parallax-band />
+  <div class="vl" style="background:oklch(11% .01 60 / .5)"></div>
+  <div class="ct">
+    <h2 class="display" data-split style="font-family:var(--script); font-style:italic; font-weight:400; font-size:clamp(1.5rem,3.6vw,2.8rem); line-height:1.3">
+      "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go."
+    </h2>
+    <p class="ref" data-rise style="margin-top:1.8rem">Joshua 1:9</p>
+  </div>
+</section>
+
+<!-- ══════════ BELIEFS ══════════ -->
+<section class="section" id="beliefs">
+  <div class="wrap">
+    <div data-rise style="max-width:62ch">
+      <p class="eyebrow">Statement of Faith</p>
+      <h2 class="display" data-split>What we <span class="it">believe.</span></h2>
+      <p class="lede" style="margin-top:1.2rem">
+        Valor Christian Church affirms the historic Christian faith as summarized below.
+        Everything we do in ministry and in leadership aligns with this doctrinal foundation.
+      </p>
+    </div>
+    <div class="acc" id="acclist" data-rise style="margin-top:3rem"></div>
+  </div>
+</section>
+
+<!-- ══════════ MESSAGES ══════════ -->
+<section class="section" id="messages" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g2" data-rise>
+      <div class="cell" style="padding:clamp(2rem,4vw,3.5rem)">
+        <p class="eyebrow">Messages</p>
+        <h3 style="font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:.8rem">Biblical teaching from Valor</h3>
+        <p>Every weekend message is posted to the Valor Christian Church YouTube channel — sermons, teaching series and updates. Miss a Saturday and you can still catch up.</p>
+        <a class="more" data-link="youtube" target="_blank" rel="noopener">Visit YouTube Channel <span class="ar">→</span></a>
+      </div>
+      <div class="cell" style="padding:clamp(2rem,4vw,3.5rem)">
+        <p class="eyebrow">Generosity</p>
+        <h3 style="font-size:clamp(1.5rem,3vw,2.2rem); margin-bottom:.8rem">Give</h3>
+        <p>Generosity is an act of worship and a way we participate in the mission God has given Valor Christian Church. Your giving supports the ministry, serves the church, and helps advance the Gospel in Scottsdale and beyond.</p>
+        <a class="more" data-link="give" target="_blank" rel="noopener">Give Online <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NEXT STEPS ══════════ -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div data-rise style="margin-bottom:2.5rem">
+      <p class="eyebrow">Get Involved</p>
+      <h2 class="display" data-split>Take your <span class="it">next step.</span></h2>
+    </div>
+    <div class="grid g4" id="steps" data-rise></div>
+  </div>
+</section>
+
+<!-- GENEROSITY -->
+<section class="section" id="give" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:clamp(4rem,9vh,7rem)" />
+    <div class="split">
+      <div data-rise>
+        <p class="eyebrow">Generosity</p>
+        <h2 class="display" data-split>Giving is <span class="it">worship.</span></h2>
+        <p class="lede" style="margin-top:1.3rem">
+          Generosity is not the church&rsquo;s fundraising machinery. It is how a congregation says out
+          loud that none of this belonged to us in the first place.
+        </p>
+        <p class="lede" style="margin-top:1rem">
+          What comes in keeps the doors open, keeps Valor Kids staffed and screened, and keeps the
+          Gospel moving through Scottsdale and well past it.
+        </p>
+        <div class="herobtns" style="justify-content:flex-start; margin-top:1.8rem">
+          <a class="btn" data-link="give" target="_blank" rel="noopener">Give Online <span class="ar">&rarr;</span></a>
+        </div>
+        <p class="ref" style="margin-top:1.4rem">Give with a joyful heart. &mdash; 2 Corinthians 9:7</p>
+      </div>
+      <div class="ph" data-rise data-parallax>
+        <img src="hero-alt.jpg" alt="A weathered wooden cross on a rocky desert summit, the sun breaking behind it over the saguaros and mountains" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule" style="margin-bottom:clamp(4rem,9vh,7rem)" />
+    <div class="split">
+      <div data-rise>
+        <p class="eyebrow">Contact</p>
+        <h2 class="display" data-split>Get <span class="it">connected.</span></h2>
+        <p class="lede" style="margin-top:1.2rem">
+          Have a question, planning your first visit, or looking for prayer? We'd love to hear from you.
+        </p>
+      </div>
+      <div data-rise>
+        <ul class="sched" id="contactlist"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <div class="brand" style="margin-bottom:1rem">
+        <img src="valor-logo.png" alt="" />
+        <span><b>VALOR CHRISTIAN CHURCH</b><span>Scottsdale · Arizona</span></span>
+      </div>
+      <p data-bind="church.tagline"></p>
+      <p data-bind="church.address"></p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <div id="fservices"></div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a data-link="email" data-bind="church.email"></a>
+    </div>
+    <div>
+      <h4>Next Steps</h4>
+      <a href="#visit">Plan Your Visit</a>
+      <a data-link="prayer" target="_blank" rel="noopener">Prayer Request</a>
+      <a data-link="give" target="_blank" rel="noopener">Give Online</a>
+      <a data-link="youtube" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© <span id="yr"></span> Valor Christian Church. All Rights Reserved.</span>
+    <span style="font-family:var(--script); font-style:italic">"Be strong and courageous." — Joshua 1:9</span>
+  </div>
+</footer>
+
+<!-- ══════════ AUTOMATION PANEL ══════════ -->
+<div id="auto">
+  <button id="autohead" aria-expanded="false" aria-controls="autobody">
+    <span class="pulse"></span> Live content · edit once <span class="ch">▴</span>
+  </button>
+  <div id="autobody">
+    <p class="note">
+      This panel stands in for the church admin. Everything on this page is rendered
+      from one record — the same shape the Valor app already uses. Change a field and
+      watch every place it appears update at once.
+    </p>
+    <div class="fld">
+      <label for="f-time">Weekend service time</label>
+      <input id="f-time" type="text" />
+    </div>
+    <div class="fld">
+      <label for="f-addr">Address</label>
+      <input id="f-addr" type="text" />
+    </div>
+    <div class="fld">
+      <label for="f-email">Contact email</label>
+      <input id="f-email" type="text" />
+    </div>
+    <label class="sw2"><input id="f-pause" type="checkbox" /> Discipleship Night on break</label>
+    <div id="autostat"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ════════════════════════════════════════════════════════════════════
+   0. WHERE A PLANNED VISIT GOES
+   The app's Supabase project. The anon key belongs in a public page —
+   that is what it is for; row-level security decides what it may do, and
+   on visit_requests it may only insert (see supabase/phase27-visit-requests.sql).
+   It cannot read a submission back, its own included.
+   ════════════════════════════════════════════════════════════════════ */
+const SB = {
+  url:  "https://zkiojohdvlvspwwuwlom.supabase.co",
+  anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpraW9qb2hkdmx2c3B3d3V3bG9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ5MTk2NDksImV4cCI6MjEwMDQ5NTY0OX0.NqNoW8S5inXNQUCoqxSekXxlyZjYMiBh2EtJPYAqj-8"
+};
+
+async function saveVisitRequest(row){
+  const ctl = new AbortController();
+  // A church office on bad wifi should get a clear failure, not a spinner
+  // that never ends and a visitor who assumes they are expected.
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(SB.url + "/rest/v1/visit_requests", {
+      method: "POST",
+      signal: ctl.signal,
+      headers: {
+        "apikey": SB.anon,
+        "Authorization": "Bearer " + SB.anon,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(row)
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 300));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   1. THE RECORD
+   Deliberately shaped like the app's Supabase tables (church_settings,
+   events, announcements) so the same row could drive both surfaces.
+   Nothing below this block hard-codes a service time or an address.
+   ════════════════════════════════════════════════════════════════════ */
+const DB = {
+  church_settings: {
+    tagline: "Courageous Faith. Christ Centered. Kingdom Focused.",
+    mission: "Equipping them to live victoriously, walk in obedience, and go boldly into the world with the gospel.",
+    mission_short: "Making disciples who know Jesus relationally, obey God fully, and go with God boldly.",
+    vision: "At Valor Christian Church, we will preach the Word of God boldly and serve humbly — putting the needs of others first. We will not shy away from His calling or His commands. We will walk in full obedience to all He asks, without fear of man or consequence.",
+    address: "5230 N Scottsdale Rd, Scottsdale, AZ 85253",
+    email: "Info@valorchristianchurch.com",
+    phone: "",
+    /* dow: 0=Sun … 6=Sat. Arizona does not observe DST, so -07:00 year round. */
+    service_times: [
+      { key:"weekend", label:"Weekend Service", time:"Saturday · 4:00 PM",
+        dow:6, hour:16, minute:0, minutes:75, location:"Main Room" },
+      { key:"discipleship", label:"Valor Discipleship Night", time:"Tuesday · 6:30 PM – 8:30 PM",
+        dow:2, hour:18, minute:30, minutes:120, location:"Valor Christian Church",
+        paused:true, resumes:"mid-January" }
+    ],
+    /* Per-date overrides — the December schedule from the brief. */
+    exceptions: [
+      { date:"2026-12-05", location:"Main Room" },
+      { date:"2026-12-12", location:"The Barn" },
+      { date:"2026-12-19", location:"Main Room" },
+      { date:"2026-12-26", cancelled:true, note:"No service — Christmas weekend" }
+    ],
+    /* One-off gatherings that are not on the weekly rhythm. */
+    specials: [
+      { date:"2026-12-23", hour:16, minute:0, minutes:75,
+        label:"Christmas Eve Eve Service", location:"The Chapel",
+        note:"Gather to worship King Jesus." }
+    ]
+  },
+
+  visits: [],
+
+  announcements: [
+    { title:"Valor Discipleship Night",
+      body:"Discipleship Night is taking a break for the rest of the year and will resume in mid-January. We're thankful for the time we've spent together in God's Word, praying for one another and growing as disciples of Jesus. Sign up for Valor updates to receive the January start date once it's confirmed.",
+      created_at:"2026-11-28T09:00:00-07:00", expires_at:"2027-01-20T00:00:00-07:00" },
+    { title:"Christmas Eve Eve Service",
+      body:"Please join us for our Christmas Eve Eve service where we will gather to worship King Jesus. Wednesday, December 23 · 4:00–5:15 PM.",
+      created_at:"2026-12-01T09:00:00-07:00", expires_at:"2026-12-24T00:00:00-07:00" },
+    { title:"Fall Serve Day — thank you",
+      body:"Thank you to everyone who turned out for the November serve day.",
+      created_at:"2026-11-08T09:00:00-07:00", expires_at:"2026-11-30T00:00:00-07:00" }
+  ],
+
+  links: {
+    visit:   "https://valor-christian-church-532631.churchcenter.com/people/forms/1265673",
+    prayer:  "https://valor-christian-church-532631.churchcenter.com/people/forms/1265667",
+    give:    "https://give.tithe.ly/?formId=24ee289e-c607-4e37-8abb-7fb72b1e4492",
+    youtube: "http://www.youtube.com/@ValorChristianChurch"
+  },
+
+  values: [
+    { l:"V", name:"Victory",          text:"We live from the victory of Jesus Christ — walking in freedom, hope, and confidence.", ref:"1 Corinthians 15:57" },
+    { l:"A", name:"Allegiance",       text:"We belong to Jesus alone — our highest loyalty is to the King and His Kingdom.",       ref:"Matthew 6:24" },
+    { l:"L", name:"Living on Mission",text:"Every believer is sent — we boldly seek to live out the Gospel wherever God has placed us.", ref:"Matthew 28:19 · Acts 1:8" },
+    { l:"O", name:"Obedience",        text:"Love for Jesus is demonstrated through joyful obedience to His Word.",                  ref:"John 14:15" },
+    { l:"R", name:"Resilience",       text:"We endure hardship and finish the race with courage because Christ is our strength.",   ref:"Hebrews 12:1" }
+  ],
+
+  beliefs: [
+    { t:"The Scriptures", b:"We believe the Bible, consisting of the sixty-six books of the Old and New Testaments, is the inspired, infallible, and authoritative Word of God, the supreme and final authority in all matters of faith and conduct.", c:"2 Timothy 3:16–17; 2 Peter 1:20–21", w:"Because God has spoken, we submit our lives to His Word above our own opinions or culture." },
+    { t:"God", b:"We believe in one God, eternally existing in three persons — Father, Son, and Holy Spirit — co-equal in nature, attributes, and glory.", c:"Deuteronomy 6:4; Matthew 28:19; 2 Corinthians 13:14", w:"Because God is triune, we are made for relationship — with Him and with one another." },
+    { t:"Creation and Marriage", b:"We believe God created the universe and all life out of nothing by the power of His word, and that He created mankind — male and female — in His own image, distinct from the rest of creation and possessing inherent dignity and worth. We believe marriage is a covenant ordained by God between one man and one woman, designed to reflect the relationship between Christ and His Church.", c:"Genesis 1:1, 26–27; 2:24; Colossians 1:16–17; Ephesians 5:31–32; Matthew 19:4–6", w:"Because we are made in God's image, every human life has value from conception onward; and because marriage points to a greater reality, we uphold God's design for marriage and sexuality as a gift, not a constraint." },
+    { t:"Jesus Christ", b:"We believe in the deity of Jesus Christ, His virgin birth, His sinless life, His atoning death, His bodily resurrection, His ascension to the right hand of the Father, and His personal, visible return.", c:"John 1:1–14; 1 Corinthians 15:3–4; Acts 1:11", w:"Because Jesus is who He claimed to be, we stake our lives on Him alone." },
+    { t:"The Holy Spirit", b:"We believe in the Holy Spirit, who convicts the world of sin, regenerates believers, indwells and empowers them for godly living and ministry.", c:"John 16:8; Romans 8:9; Acts 1:8", w:"Because the Spirit lives in every believer, we depend on Him daily — not our own strength." },
+    { t:"Salvation", b:"We believe that salvation is by grace alone, through faith alone, in Christ alone. All who repent and believe in Jesus Christ are born again and declared righteous before God.", c:"Ephesians 2:8–9; Romans 10:9–10; John 3:16", w:"Because salvation is a gift, we hold our identity in Christ — not our performance." },
+    { t:"The Church", b:"We believe in the universal Church, the Body of Christ, composed of all true believers. The local church is a gathering of baptized believers committed to worship, discipleship, fellowship, ministry, and evangelism. This church is God's house.", c:"Matthew 16:18; Ephesians 4:11–16", w:"Because we belong to one another, we commit to the local church — not just attend it." },
+    { t:"Ordinances", b:"We observe two ordinances: Baptism by immersion as a public declaration of faith, and the Lord's Supper as a remembrance of Christ's sacrifice.", c:"Matthew 28:19; 1 Corinthians 11:23–26", w:"Because Christ commanded both, we practice them as acts of obedience and remembrance, not ritual." },
+    { t:"Last Things", b:"We believe in the personal, visible, bodily return of Jesus Christ, the resurrection of the dead, the final judgment, and the eternal states of the redeemed and the lost.", c:"John 5:28–29; Revelation 20:11–15; 1 Thessalonians 4:13–18", w:"Because eternity is real, we live today with urgency and hope." }
+  ],
+
+  steps: [
+    { t:"I'm New",  d:"Start here. We'd love to help you plan your first visit.", k:"seat",   cta:"Plan Your Visit" },
+    { t:"Prayer",   d:"We would be honored to pray for you.",                     k:"prayer", cta:"Request Prayer" },
+    { t:"Serve",    d:"Use your gifts to help build up the body of Christ.",      k:"email",  cta:"Get Connected" },
+    { t:"Give",     d:"Partner with the mission through generosity.",             k:"give",   cta:"Give Online" }
+  ]
+};
+
+/* ════════════════════════════════════════════════════════════════════
+   1b. THE LIVE RECORD
+   The block above is the floor, not the content. It is what the page
+   shows when the database cannot be reached, and what a single field
+   falls back to when the church has not filled that field in. Anything
+   staff have edited in the admin page wins over it.
+
+   A blank or empty live value NEVER wipes out what is above it. An empty
+   announcement list means "nobody has flagged one for the website yet",
+   not "the church has no news", so the floor stands. Once staff are
+   posting their own, clear the three above so theirs are the only ones.
+   ════════════════════════════════════════════════════════════════════ */
+let SOURCE = "built-in record";
+
+const DOWS = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+const filled = v => v !== null && v !== undefined && String(v).trim() !== "";
+
+/* A deep copy, because the live record is merged over DB in place and the
+   fallbacks still have to be the values this file shipped with. */
+const BAKED_TIMES = JSON.parse(JSON.stringify(DB.church_settings.service_times));
+
+/* Production rows carry only {label, time} — "Saturday · 4:00 PM" — because
+   a sentence is all the app ever needed. Every date on this page is computed,
+   so read the day and the clock back out of that sentence. */
+function hydrateTime(live, baked){
+  const o = Object.assign({}, baked || {});
+  for (const k in live) if (filled(live[k])) o[k] = live[k];
+  const src = String(o.time || "");
+  if (!filled(live.dow)){
+    /* A plain substring, not a regex: no day name contains another, and an
+       escape in a hand-built pattern is one typo away from matching nothing. */
+    const lower = src.toLowerCase();
+    const i = DOWS.findIndex(n => lower.includes(n));
+    if (i >= 0) o.dow = i;
+  }
+  const clock = [...src.matchAll(/(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)/gi)].map(m => {
+    let h = Number(m[1]) % 12;
+    if (/p/i.test(m[3])) h += 12;
+    return h * 60 + Number(m[2]);
+  });
+  if (!filled(live.hour) && clock.length){
+    o.hour = Math.floor(clock[0] / 60);
+    o.minute = clock[0] % 60;
+  }
+  if (!filled(live.minutes) && clock.length > 1 && clock[1] > clock[0]) o.minutes = clock[1] - clock[0];
+  if (!filled(o.hour)){ o.hour = 0; o.minute = 0; }
+  if (!filled(o.minute)) o.minute = 0;
+  if (!filled(o.minutes)) o.minutes = 60;
+  if (!filled(o.dow)) o.dow = 0;
+  if (!filled(o.location)) o.location = DB.church_settings.address;
+  return o;
+}
+
+/* This page asks for gatherings by name: svc("weekend"), svc("discipleship").
+   The live record has no such name on the row, so match the label we know.
+   If even the label has been rewritten, fall back rather than break. */
+function keyFor(live, i){
+  if (filled(live.key)) return live.key;
+  const lab = String(live.label || "").toLowerCase().trim();
+  const hit = BAKED_TIMES.find(b => String(b.label).toLowerCase().trim() === lab);
+  if (hit) return hit.key;
+  if (/disciple/.test(lab)) return "discipleship";
+  if (/weekend|worship|sunday|gathering/.test(lab)) return "weekend";
+  return "service-" + (i + 1);
+}
+
+/* Never throws, never returns undefined for the weekend service while the
+   church has any gathering at all. */
+function svc(k){
+  const list = DB.church_settings.service_times || [];
+  const hit = list.find(s => s.key === k);
+  if (hit) return hit;
+  if (k === "weekend") return list.find(s => !s.paused) || list[0] || null;
+  return null;
+}
+
+async function readRecord(){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  const get = async path => {
+    const r = await fetch(SB.url + "/rest/v1/" + path, {
+      signal: ctl.signal,
+      headers: { apikey: SB.anon, Authorization: "Bearer " + SB.anon }
+    });
+    if (!r.ok) throw new Error(path.split("?")[0] + " -> HTTP " + r.status + " " + (await r.text()).slice(0, 200));
+    return r.json();
+  };
+  try {
+    const [settings, announcements] = await Promise.all([
+      get("church_settings?select=*&limit=1"),
+      get("announcements?select=title,body,created_at,expires_at&order=created_at.desc")
+    ]);
+    return { settings: settings[0] || null, announcements };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function applyRecord(rec){
+  const cs = DB.church_settings;
+  let changed = false;
+
+  if (rec.settings){
+    for (const f of ["tagline","mission","mission_short","vision","address","email","phone"]){
+      if (filled(rec.settings[f]) && rec.settings[f] !== cs[f]){ cs[f] = rec.settings[f]; changed = true; }
+    }
+    const times = rec.settings.service_times;
+    if (Array.isArray(times) && times.length){
+      cs.service_times = times.map((t, i) => {
+        const k = keyFor(t, i);
+        return hydrateTime(Object.assign({}, t, { key: k }), BAKED_TIMES.find(b => b.key === k));
+      });
+      changed = true;
+    }
+    for (const f of ["exceptions","specials"]){
+      const v = rec.settings[f];
+      if (Array.isArray(v) && v.length){ cs[f] = v; changed = true; }
+    }
+  }
+
+  if (Array.isArray(rec.announcements) && rec.announcements.length){
+    DB.announcements = rec.announcements.map(a => Object.assign({}, a, {
+      /* The record is allowed to say "no end date". This page sorts and
+         hides by that date, so give it one far enough out to mean never. */
+      expires_at: a.expires_at || "2999-01-01T00:00:00-07:00"
+    }));
+    changed = true;
+  }
+  return changed;
+}
+
+async function syncFromRecord(){
+  try {
+    const rec = await readRecord();
+    applyRecord(rec);
+    SOURCE = rec.settings ? "live record" : "built-in record — nothing published yet";
+  } catch (ex){
+    /* The page is already on screen and already correct. A church site that
+       goes blank because a database is unreachable is worse than one that is
+       a day out of date, so this failure never reaches the page. */
+    SOURCE = "built-in record — the database could not be reached";
+    console.warn("[valor] live record unavailable:", (ex && ex.message) || ex);
+  }
+  renderAll();
+  if (typeof refreshPanel === "function") refreshPanel();
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   2. DERIVED DATA — every date on the page is computed, never typed
+   ════════════════════════════════════════════════════════════════════ */
+const AZ = "-07:00";                       // Arizona: no daylight saving
+const pad = n => String(n).padStart(2, "0");
+const iso = (y,m,d,hh,mm) => `${y}-${pad(m)}-${pad(d)}T${pad(hh)}:${pad(mm)}:00${AZ}`;
+const azParts = dt => {
+  // The calendar date in Phoenix, whatever timezone the visitor is in.
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone:"America/Phoenix", year:"numeric", month:"2-digit", day:"2-digit" });
+  const [y,m,d] = f.format(dt).split("-").map(Number);
+  return { y, m, d };
+};
+const key = (y,m,d) => `${y}-${pad(m)}-${pad(d)}`;
+
+function mapsUrl(addr){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
+}
+
+/* Build every gathering in the next `days` days, in order. */
+function upcoming(days = 45){
+  const cs = DB.church_settings;
+  const exByDate = Object.fromEntries(cs.exceptions.map(e => [e.date, e]));
+  const out = [];
+  const now = new Date();
+  const start = azParts(now);
+  let cursor = new Date(iso(start.y, start.m, start.d, 0, 0));
+
+  for (let i = 0; i < days; i++){
+    const p = azParts(cursor);
+    const k = key(p.y, p.m, p.d);
+    const dow = new Date(iso(p.y, p.m, p.d, 12, 0)).getUTCDay(); // noon AZ avoids edge wrap
+
+    // one-off gatherings
+    for (const sp of cs.specials){
+      if (sp.date !== k) continue;
+      out.push({
+        at: new Date(iso(p.y, p.m, p.d, sp.hour, sp.minute)),
+        minutes: sp.minutes, label: sp.label, location: sp.location,
+        note: sp.note, special: true, key: sp.key || "special"
+      });
+    }
+
+    // the weekly rhythm
+    for (const s of cs.service_times){
+      if (s.dow !== dow) continue;
+      if (s.paused){
+        out.push({
+          at: new Date(iso(p.y, p.m, p.d, s.hour, s.minute)),
+          minutes: s.minutes, label: s.label, location: s.location, key: s.key,
+          cancelled: true, note: "On break — resumes " + (s.resumes || "soon"), paused: true
+        });
+        continue;
+      }
+      const ex = exByDate[k];
+      out.push({
+        at: new Date(iso(p.y, p.m, p.d, s.hour, s.minute)),
+        minutes: s.minutes, label: s.label, key: s.key,
+        location: (ex && ex.location) || s.location,
+        cancelled: !!(ex && ex.cancelled),
+        note: ex && ex.note ? ex.note : ""
+      });
+    }
+    cursor = new Date(cursor.getTime() + 864e5);
+  }
+  out.sort((a,b) => a.at - b.at);
+  return out;
+}
+
+/* The next gathering people can actually attend. */
+function nextGathering(){
+  const now = Date.now();
+  return upcoming(60).find(g => !g.cancelled && (g.at.getTime() + g.minutes*6e4) > now) || null;
+}
+
+const fmt = (dt, opt) => new Intl.DateTimeFormat("en-US", Object.assign({ timeZone:"America/Phoenix" }, opt)).format(dt);
+const timeStr = dt => fmt(dt, { hour:"numeric", minute:"2-digit" }).replace(" ", " ");
+function endTimeStr(g){ return timeStr(new Date(g.at.getTime() + g.minutes*6e4)); }
+
+/* Values that read as plain strings but are really computed. */
+function derived(){
+  const cs = DB.church_settings;
+  const wk = svc("weekend");
+  const probe = (() => { // next weekend occurrence, just to format its times
+    if (!wk) return null;
+    const g = upcoming(14).find(x => x.label === wk.label);
+    return g || null;
+  })();
+  return {
+    "church.tagline": cs.tagline,
+    "church.mission": cs.mission,
+    "church.mission_short": cs.mission_short,
+    "church.vision": cs.vision,
+    "church.address": cs.address,
+    "church.email": cs.email,
+    "church.weekend_time": wk ? wk.time : "",
+    "church.weekend_time_short": probe ? timeStr(probe.at) : (wk ? wk.time : ""),
+    "church.weekend_end": probe ? endTimeStr(probe) : ""
+  };
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   3. RENDER — one pass redraws everything from the record
+   ════════════════════════════════════════════════════════════════════ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+function renderBindings(){
+  const d = derived();
+  $$("[data-bind]").forEach(el => {
+    const v = d[el.dataset.bind];
+    if (v != null) el.textContent = v;
+  });
+  const L = DB.links, addr = DB.church_settings.address, mail = DB.church_settings.email;
+  $$("[data-link]").forEach(a => {
+    const k = a.dataset.link;
+    a.href = k === "map"   ? mapsUrl(addr)
+           : k === "email" ? "mailto:" + mail
+           : L[k] || "#";
+  });
+}
+
+function renderSchedule(){
+  /* A paused service would otherwise repeat "on break" every week and crowd
+     out the dates that matter. Show it once, as a standing note. */
+  let shownPaused = false;
+  const list = upcoming(45).filter(g => {
+    if (!g.paused) return true;
+    if (shownPaused) return false;
+    shownPaused = true; return true;
+  }).slice(0, 8);
+  $("#schedlist").innerHTML = list.map(g => {
+    const day  = fmt(g.at, { weekday:"short" }).toUpperCase();
+    const dnum = fmt(g.at, { month:"short", day:"numeric" });
+    const t    = g.cancelled ? "—" : timeStr(g.at) + " – " + endTimeStr(g);
+    return `<li class="${g.cancelled ? "off" : ""}">
+      <span class="dt">${esc(dnum)}<small>${esc(day)}</small></span>
+      <span class="nm">${esc(g.label)}${g.special ? '<span class="tag">Special</span>' : ""}
+        <em>${esc(g.note || t)}</em></span>
+      <span class="lc">${g.cancelled ? (g.paused ? "On Break" : "No Service") : esc(g.location)}</span>
+    </li>`;
+  }).join("");
+  const cancelled = list.filter(g => g.cancelled).length;
+  $("#schednote").textContent =
+    `${list.length} gatherings generated from the church record · ${cancelled} flagged automatically`;
+}
+
+function renderAnnouncements(){
+  const now = Date.now();
+  const live = DB.announcements.filter(a => new Date(a.expires_at).getTime() > now);
+  const hidden = DB.announcements.length - live.length;
+  $("#annlist").innerHTML = live.map(a => `
+    <div class="cell">
+      <p class="eyebrow">Announcement</p>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.body)}</p>
+    </div>`).join("") || `<div class="cell"><p>No current announcements.</p></div>`;
+  return hidden;
+}
+
+function renderValues(){
+  $("#valpanels").innerHTML = DB.values.map((v,i) => `
+    <div class="valpanel" data-vi="${i}">
+      <p class="eyebrow">Value ${["One","Two","Three","Four","Five"][i]}</p>
+      <h3>${esc(v.name)}</h3>
+      <p>${esc(v.text)}</p>
+      <p class="ref">${esc(v.ref)}</p>
+    </div>`).join("");
+  $("#valdots").innerHTML = DB.values.map(() => "<i></i>").join("");
+  $("#mqtrack").innerHTML = (DB.values.map(v => `<span>${esc(v.name)}</span>`).join("")).repeat(2);
+}
+
+function renderBeliefs(){
+  $("#acclist").innerHTML = DB.beliefs.map((b,i) => `
+    <details>
+      <summary><span><span class="ix">${pad(i+1)}</span> &nbsp; ${esc(b.t)}</span><span class="pm"></span></summary>
+      <div class="body"><div>
+        <p>${esc(b.b)}</p>
+        <p class="cite">${esc(b.c)}</p>
+        <p class="because">${esc(b.w)}</p>
+      </div></div>
+    </details>`).join("");
+}
+
+function renderSteps(){
+  const L = DB.links, mail = DB.church_settings.email;
+  $("#steps").innerHTML = DB.steps.map(s => `
+    <div class="cell">
+      <h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>
+      <a class="more"${s.k === "seat" ? "" : ' target="_blank" rel="noopener"'}
+         href="${s.k === "seat" ? "#seat" : s.k === "email" ? "mailto:" + esc(mail) : esc(L[s.k])}">${esc(s.cta)} <span class="ar">→</span></a>
+    </div>`).join("");
+}
+
+function renderContactAndFooter(){
+  const cs = DB.church_settings;
+  const rows = [
+    ["Location", cs.address, mapsUrl(cs.address)],
+    ...cs.service_times.map(s => [
+      s.label, s.paused ? "On break — resumes " + s.resumes : s.time, null
+    ]),
+    ["Email", cs.email, "mailto:" + cs.email]
+  ];
+  $("#contactlist").innerHTML = rows.map(([k,v,href]) => `
+    <li style="grid-template-columns:1fr auto">
+      <span class="nm"><em style="font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); font-weight:700">${esc(k)}</em>
+      ${href ? `<a href="${esc(href)}" style="text-decoration:none">${esc(v)}</a>` : esc(v)}</span>
+    </li>`).join("");
+  $("#fservices").innerHTML = cs.service_times.map(s =>
+    `<p>${esc(s.label)} · ${esc(s.paused ? "resumes " + s.resumes : s.time)}</p>`).join("");
+}
+
+function renderJsonLd(){
+  const cs = DB.church_settings;
+  const g  = nextGathering();
+  const data = {
+    "@context":"https://schema.org", "@type":"Church",
+    name:"Valor Christian Church", slogan:cs.tagline, email:cs.email,
+    address:{ "@type":"PostalAddress", streetAddress:"5230 N Scottsdale Rd", addressLocality:"Scottsdale", addressRegion:"AZ", postalCode:"85253", addressCountry:"US" },
+    sameAs:[DB.links.youtube],
+    event: g ? [{ "@type":"Event", name:g.label, startDate:g.at.toISOString(),
+      location:{ "@type":"Place", name:g.location, address:cs.address } }] : []
+  };
+  let tag = $("#ldjson");
+  if (!tag){ tag = document.createElement("script"); tag.type = "application/ld+json"; tag.id = "ldjson"; document.head.appendChild(tag); }
+  tag.textContent = JSON.stringify(data, null, 2);
+}
+
+/* ── Plan your visit, handled here instead of on Church Center ──────────
+   The gathering list is generated from the same church record that drives
+   the countdown and the schedule, so the dates on offer are never typed and
+   a cancelled date can never be offered. */
+function fillGatherings(){
+  const sel = $("#v-when");
+  if (!sel) return;
+  const opts = upcoming(60).filter(g => !g.cancelled).slice(0, 6);
+  /* Reading the live record redraws the page a moment after it opens, and
+     this list is rebuilt from scratch when it does. Remember which gathering
+     the visitor had picked and put them back on it. */
+  const was = GATHERINGS && GATHERINGS[Number(sel.value)];
+  GATHERINGS = opts;
+  sel.innerHTML = opts.map((g, i) =>
+    `<option value="${i}">${esc(fmt(g.at, { weekday:"short", month:"short", day:"numeric" }))} · ${esc(timeStr(g.at))} · ${esc(g.label)}</option>`
+  ).join("");
+  if (was){
+    const back = opts.findIndex(g => g.at.getTime() === was.at.getTime() && g.label === was.label);
+    if (back >= 0) sel.value = String(back);
+  }
+}
+let GATHERINGS = [];
+
+const VALID = [
+  ["v-name",  v => v.trim().length >= 2,                              "Please tell us your name"],
+  ["v-email", v => {
+    const t = v.trim();
+    if (!t || t.includes(" ")) return false;
+    const at = t.split("@");
+    if (at.length !== 2 || !at[0] || !at[1]) return false;
+    const dom = at[1].split(".");
+    return dom.length >= 2 && dom.every(x => x.length > 0) && dom[dom.length - 1].length >= 2;
+  }, "That email address does not look right"]
+];
+
+function checkField(id){
+  const row = VALID.find(r => r[0] === id);
+  if (!row) return true;
+  const el = $("#" + id), wrap = el.closest(".vf"), ok = row[1](el.value);
+  wrap.classList.toggle("bad", !ok);
+  wrap.querySelector("em").textContent = ok ? "" : row[2];
+  return ok;
+}
+
+function gcalUrl(g){
+  const z = d => new Date(d).toISOString().split(".")[0].split("-").join("").split(":").join("") + "Z";
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text:   g.label + " — Valor Christian Church",
+    dates:  z(g.at) + "/" + z(new Date(g.at.getTime() + g.minutes * 6e4)),
+    location: DB.church_settings.address,
+    details:  "Come as you are. Doors open about twenty minutes early."
+  });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+
+function showSeat(rec, g){
+  const first = rec.name.trim().split(" ").filter(Boolean)[0] || "";
+  const kids = rec.kids !== "none";
+  $("#vdone").innerHTML =
+    `<div class="tick" aria-hidden="true">✓</div>
+     <h3>We'll be watching for you${first ? ", " + esc(first) : ""}.</h3>
+     <p class="lede">Come to the main doors. Someone will be there to meet you, show you around and save you a seat.</p>
+     ${g ? `<div class="seat">
+       <b>${esc(fmt(g.at, { weekday:"long", month:"long", day:"numeric" }))} · ${esc(timeStr(g.at))}</b>
+       <span>${esc(g.label)} · ${esc(g.location)}</span>
+       <span>${esc(DB.church_settings.address)}</span>
+     </div>` : ""}
+     ${kids ? `<p class="after">We've noted you're bringing ${esc(rec.kids === "1" ? "a child" : rec.kids + " children")}. Valor Kids check-in is just inside the doors — arrive ten minutes early and we'll walk you through it.</p>` : ""}
+     <div class="vact" style="justify-content:center">
+       ${g ? `<a class="btn" href="${esc(gcalUrl(g))}" target="_blank" rel="noopener">Add to Calendar <span class="ar">→</span></a>` : ""}
+       <a class="btn ghost" data-link="map" target="_blank" rel="noopener">Get Directions</a>
+       <button class="btn ghost" type="button" id="vagain">Save Another Seat</button>
+     </div>`;
+  $("#vform").hidden = true;
+  $("#vdone").hidden = false;
+  renderBindings();
+  $("#vagain").addEventListener("click", () => {
+    $("#vform").reset();
+    $$("#vform .vf").forEach(f => f.classList.remove("bad"));
+    $("#verr").hidden = true;
+    $("#vdone").hidden = true;
+    $("#vform").hidden = false;
+    fillGatherings();
+    $("#v-name").focus();
+  });
+}
+
+function wireVisitForm(){
+  const f = $("#vform");
+  if (!f) return;
+  VALID.forEach(([id]) => {
+    const el = $("#" + id);
+    // Complain only once a field has been left, never while it is being typed.
+    el.addEventListener("blur", () => { if (el.value.trim()) checkField(id); });
+    el.addEventListener("input", () => {
+      const wrap = el.closest(".vf");
+      if (wrap.classList.contains("bad")) checkField(id);
+    });
+  });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = $("#verr");
+    const btn = f.querySelector('button[type="submit"]');
+    if (btn && btn.disabled) return;          // no double submit
+    err.hidden = true;
+    let firstBad = null;
+    for (const [id] of VALID) if (!checkField(id) && !firstBad) firstBad = $("#" + id);
+    if (firstBad){ firstBad.focus(); return; }
+    const g = GATHERINGS[+$("#v-when").value] || nextGathering();
+    const rec = {
+      name:  $("#v-name").value.trim(),
+      email: $("#v-email").value.trim(),
+      phone: $("#v-phone").value.trim(),
+      kids:  $("#v-kids").value,
+      heard: $("#v-heard").value,
+      note:  $("#v-note").value.trim(),
+      gathering: g ? g.at.toISOString() : null,
+      submitted: new Date().toISOString()
+    };
+
+    const label = btn ? btn.innerHTML : "";
+    if (btn){ btn.disabled = true; btn.innerHTML = "Saving your seat…"; }
+    try {
+      await saveVisitRequest({
+        name:          rec.name,
+        email:         rec.email,
+        phone:         rec.phone || null,
+        gathering_key: g ? (g.key || null) : null,
+        gathering_at:  rec.gathering,
+        children:      rec.kids,
+        heard:         rec.heard || null,
+        note:          rec.note || null
+      });
+    } catch (ex) {
+      // Never show the confirmation on a failure. Someone who is told
+      // "we'll be watching for you" and was never recorded is worse off
+      // than someone who is told to send an email.
+      const addr = DB.church_settings.email;
+      err.innerHTML =
+        "We couldn't save that just now. Please email us at " +
+        '<a href="mailto:' + esc(addr) + '">' + esc(addr) + "</a>" +
+        " and we'll look for you — you're still very welcome.";
+      err.hidden = false;
+      err.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+      if (window.console) console.error("visit request failed:", ex);
+      return;
+    } finally {
+      if (btn){ btn.disabled = false; btn.innerHTML = label; }
+    }
+
+    DB.visits.push(rec);
+    showSeat(rec, g);
+    renderAll();
+  });
+}
+
+let NEXT = null;
+function renderGroups(){
+  const el = $("#dnnote");
+  if (!el) return;
+  const dn = svc("discipleship");
+  if (!dn){ el.textContent = ""; return; }
+  el.textContent = dn.paused
+    ? "On break — resumes " + dn.resumes
+    : dn.time + " · " + DB.church_settings.address;
+}
+
+function renderAll(){
+  renderBindings();
+  renderSchedule();
+  const hidden = renderAnnouncements();
+  renderSteps();
+  renderGroups();
+  renderContactAndFooter();
+  renderJsonLd();
+  fillGatherings();
+  NEXT = nextGathering();
+  $("#nextmeta").innerHTML = NEXT
+    ? `<b>${esc(NEXT.label)}</b> · ${esc(fmt(NEXT.at,{weekday:"long", month:"long", day:"numeric"}))} at ${esc(timeStr(NEXT.at))} · ${esc(NEXT.location)}`
+    : "No upcoming gathering on the record";
+  tickCountdown();
+  $("#autostat").innerHTML =
+    `Rendered from the ${SOURCE} · <b>${$$("[data-bind]").length}</b> bound fields · ` +
+    `<b>${upcoming(45).slice(0,7).length}</b> dates computed · ` +
+    `<b>${hidden}</b> announcement${hidden===1?"":"s"} auto-expired · <b>${DB.visits.length}</b> seat${DB.visits.length===1?"":"s"} saved · JSON-LD regenerated`;
+}
+
+function tickCountdown(){
+  if (!NEXT) return;
+  let ms = NEXT.at.getTime() - Date.now();
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms/1000);
+  const vals = { d:Math.floor(s/86400), h:Math.floor(s%86400/3600), m:Math.floor(s%3600/60), s:s%60 };
+  for (const k in vals){
+    const el = $(`[data-cd="${k}"]`);
+    const v = pad(vals[k]);
+    if (el && el.textContent !== v) el.textContent = v;
+  }
+}
+
+renderValues();
+renderBeliefs();
+renderAll();
+wireVisitForm();
+/* The page is complete and correct before this runs. It asks the church
+   record for anything staff have changed since this file was published,
+   and redraws if there is any. A failure leaves the page as it is. */
+syncFromRecord();
+setInterval(() => {
+  tickCountdown();
+  // If a gathering has just finished, roll forward without a reload.
+  if (NEXT && Date.now() > NEXT.at.getTime() + NEXT.minutes*6e4) renderAll();
+}, 1000);
+$("#yr").textContent = new Date().getFullYear();
+
+/* ════════════════════════════════════════════════════════════════════
+   4. THE ADMIN PANEL — proves "edit once, updates everywhere"
+   ════════════════════════════════════════════════════════════════════ */
+/* Every handler looks the gathering up when it fires. Reading the live
+   record replaces the service_times array, so a row held in a variable up
+   here would quietly be editing something the page no longer renders. */
+function refreshPanel(){
+  const wk = svc("weekend"), dn = svc("discipleship");
+  $("#f-time").value  = wk ? wk.time : "";
+  $("#f-addr").value  = DB.church_settings.address;
+  $("#f-email").value = DB.church_settings.email;
+  $("#f-pause").checked = !!(dn && dn.paused);
+}
+refreshPanel();
+
+$("#f-time").addEventListener("input", e => {
+  const wk = svc("weekend");
+  if (!wk) return;
+  wk.time = e.target.value;
+  // "Saturday · 4:00 PM" → keep the clock in step with what was typed
+  const m = /(\d{1,2}):(\d{2})\s*(a|p)m/i.exec(e.target.value);
+  if (m){
+    let h = +m[1] % 12; if (/p/i.test(m[3])) h += 12;
+    wk.hour = h; wk.minute = +m[2];
+  }
+  const d = /sun|mon|tue|wed|thu|fri|sat/i.exec(e.target.value);
+  if (d) wk.dow = ["sun","mon","tue","wed","thu","fri","sat"].indexOf(d[0].slice(0,3).toLowerCase());
+  renderAll();
+});
+$("#f-addr").addEventListener("input",  e => { DB.church_settings.address = e.target.value; renderAll(); });
+$("#f-email").addEventListener("input", e => { DB.church_settings.email   = e.target.value; renderAll(); });
+$("#f-pause").addEventListener("change", e => {
+  const dn = svc("discipleship");
+  if (dn) dn.paused = e.target.checked;
+  renderAll();
+});
+
+function sizeAutoPanel(){
+  const el = $("#auto"), h = $("#autohead").offsetHeight;
+  /* Subtract the panel's own bottom offset. Without it the closed panel sits
+     1rem above the edge of the screen and that 1rem fills with the first line
+     of the body text, which looks like the panel failed to close. */
+  const gap = parseFloat(getComputedStyle(el).bottom) || 0;
+  if (h) el.style.setProperty("--collapsed", Math.max(0, h - gap) + "px");
+}
+sizeAutoPanel();
+addEventListener("resize", sizeAutoPanel);
+addEventListener("load", sizeAutoPanel);   // webfont can change the header height
+
+$("#autohead").addEventListener("click", () => {
+  const p = $("#auto"); const open = p.classList.toggle("open");
+  $("#autohead").setAttribute("aria-expanded", String(open));
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   5. MOTION
+   ════════════════════════════════════════════════════════════════════ */
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const span = (p,a,b) => clamp01((p-a)/(b-a));
+const lerp = (a,b,t) => a + (b-a)*t;
+const eInOut = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+const eOut   = t => 1 - (1-t)*(1-t);
+
+/* split headlines into words for the reveal */
+$$("[data-split]").forEach(h => {
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tok => {
+          if (!tok.trim()){ frag.appendChild(document.createTextNode(tok)); return; }
+          const s = document.createElement("span"); s.className = "sw";
+          const i = document.createElement("i"); i.textContent = tok;
+          s.appendChild(i); frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1){ walk(n); }
+    });
+  };
+  walk(h);
+  [...h.querySelectorAll(".sw > i")].forEach((i, k) => i.style.setProperty("--d", (k*45) + "ms"));
+});
+
+/* reveal on enter */
+if (!reduced){
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin:"0px 0px -12% 0px", threshold:.08 });
+  $$("[data-rise], [data-split]").forEach((el,i) => {
+    el.style.setProperty("--d", ((i % 4) * 70) + "ms");
+    io.observe(el);
+  });
+} else {
+  $$("[data-rise], [data-split]").forEach(el => el.classList.add("in"));
+}
+
+/* hero scrub + parallax + nav, all on one damped rAF loop */
+const plates = $$(".plate");
+const FRAME_IN = [null, [0, .15, eOut], [.44, .62], [.82, .94]];
+const bloom = $("#bloom"), rays = $("#rays"), hero = $("#herocopy"),
+      track = $("#herotrack"), hint = $("#hint"), nav = $("#topnav"), barEl = $("#bar");
+const valTrack = $("#values"), valLetter = $("#valletter"), valInner = $("#valpanels"),
+      valPanels = $$(".valpanel"), valDots = $$("#valdots i");
+const parallax = $$("[data-parallax] img, [data-parallax-band]");
+
+let damped = 0, target = 0, raf = 0;
+
+function measure(){
+  const tr = track.getBoundingClientRect();
+  const h  = track.offsetHeight - innerHeight;
+  target = h > 0 ? clamp01((-tr.top) / h) : 0;
+}
+
+function frame(){
+  /* 0.22, not 0.09: at 0.09 the page was still catching up a fifth of a
+     second after a swipe stopped, which reads as the page ignoring you. */
+  damped += (target - damped) * (reduced ? 1 : .22);
+  const p = damped;
+
+  /* hero sunrise */
+  const rise = eInOut(span(p, 0, .8));
+  /* Zoom and drift are deliberately LINEAR in progress. Any easing curve
+     flattens at one end or both, and a flat end is a stretch of scrolling
+     where the picture stops moving. Linear means the same travel for every
+     notch of the wheel, start to finish: about 16px of pan and 2% of scale.
+     The easing lives in the crossfades instead, where it costs nothing. */
+  const zoom = lerp(1.26, 1.0, p);
+  const drift = lerp(9.0, -9.0, p);
+  const xf = `scale(${zoom.toFixed(4)}) translate3d(0,${drift.toFixed(2)}%,0)`;
+  const fl = `brightness(${(.92+rise*.14).toFixed(3)}) saturate(${(.95+rise*.12).toFixed(3)}) contrast(${(1.05-rise*.04).toFixed(3)})`;
+  for (let i = 0; i < plates.length; i++){
+    const w = FRAME_IN[i];
+    plates[i].style.transform = xf;
+    plates[i].style.filter = fl;
+    if (w) plates[i].style.opacity = (w[2] || eInOut)(span(p, w[0], w[1])).toFixed(3);
+  }
+  const lit = eOut(span(p, 0, .15));
+  bloom.style.opacity = (lit * (.10 + rise*.3)).toFixed(3);
+  bloom.style.transform = `scale(${(zoom*1.04).toFixed(4)}) translate3d(0,${(drift*.6).toFixed(2)}%,0)`;
+  rays.style.opacity = (span(p,.2,.72) * .5).toFixed(3);
+  rays.style.transform = `translate(-50%,-50%) rotate(${(p*9).toFixed(2)}deg) scale(${(.8+p*.3).toFixed(3)})`;
+
+  /* hero copy lifts away */
+  /* The copy starts moving on the first pixel and keeps moving the whole
+     way, instead of sitting still for the first half of the track. */
+  const lift = eOut(span(p, 0, .92));
+  const out  = span(p, .52, .9);
+  hero.style.transform = `translate3d(0,${(-lift*170).toFixed(1)}px,0) scale(${(1 - lift*.06).toFixed(4)})`;
+  hero.style.opacity = (1 - out).toFixed(3);
+  hint.style.opacity = (1 - span(p, 0, .12)).toFixed(3);
+
+  /* pinned VALOR */
+  if (valTrack && valPanels.length){
+    const vr = valTrack.getBoundingClientRect();
+    const vh = valTrack.offsetHeight - innerHeight;
+    const vp = vh > 0 ? clamp01((-vr.top)/vh) : 0;
+    const n  = valPanels.length;
+    const seg = 1/n;
+    for (let i = 0; i < n; i++){
+      const a = i*seg, b = a+seg;
+      const local = clamp01((vp - a)/seg);
+      // fade in over the first fifth of the segment, out over the last fifth
+      const o = Math.min(eOut(span(local,0,.20)), 1 - eInOut(span(local,.80,1)));
+      const el = valPanels[i];
+      el.style.opacity = o.toFixed(3);
+      /* Each value slides right to left. Sideways travel is the one thing you
+         cannot miss, and it never stops while you scroll. ±11vw, not more:
+         each value only gets a fifth of the track, so a wider slide threw the
+         words across the screen faster than anyone could read them. */
+      el.style.transform = `translate3d(${((.5-local)*22).toFixed(2)}vw,0,0)`;
+      if (valDots[i]) valDots[i].classList.toggle("on", vp >= a && vp < b);
+    }
+    if (valInner) valInner.style.transform = `translate3d(0,${((.5-vp)*9).toFixed(2)}vh,0)`;
+    const idx = Math.min(n-1, Math.floor(vp/seg));
+    const lo  = clamp01((vp - idx*seg)/seg);
+    valLetter.textContent = DB.values[idx].l;
+    /* The letter drifts against the panel, so the two layers shear apart. */
+    valLetter.style.transform = `translate3d(${((lo-.5)*16).toFixed(2)}vw,${((.5-lo)*90).toFixed(1)}px,0) scale(${(1+lo*.12).toFixed(3)})`;
+    valLetter.style.opacity = (0.55 + Math.sin(lo*Math.PI)*0.45).toFixed(3);
+  }
+
+  /* exploded blueprint — only drawn while its track is on screen */
+  if (bpTrack){
+    const br = bpTrack.getBoundingClientRect();
+    if (br.bottom > -200 && br.top < innerHeight + 200){
+      const bh = bpTrack.offsetHeight - innerHeight;
+      drawBlueprint(bh > 0 ? clamp01((-br.top) / bh) : 0);
+    }
+  }
+
+  /* section parallax */
+  for (const el of parallax){
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+    const c = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+    el.style.transform = `translate3d(0,${(c * -12).toFixed(2)}%,0) scale(1.16)`;
+  }
+
+  /* nav + progress */
+  const doc = document.documentElement;
+  const prog = clamp01(scrollY / (doc.scrollHeight - innerHeight || 1));
+  barEl.style.transform = `scaleX(${prog.toFixed(4)})`;
+  nav.classList.toggle("stuck", scrollY > innerHeight * .7);
+
+  raf = requestAnimationFrame(frame);
+}
+
+function onScroll(){ measure(); }
+addEventListener("scroll", onScroll, { passive:true });
+addEventListener("resize", () => { measure(); sizeBlueprint(); });
+/* The loop is started at the bottom of the script — the blueprint it draws
+   is defined below, and its canvas must exist before the first frame. */
+
+/* active nav link */
+const secs = ["visit","about","kids","mission","values","beliefs","messages","contact"]
+  .map(id => document.getElementById(id)).filter(Boolean);
+const navIo = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$("#links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin:"-45% 0px -50% 0px" });
+secs.forEach(s => navIo.observe(s));
+
+/* accordion smooth height */
+$$(".acc details").forEach(d => {
+  const body = d.querySelector(".body");
+  const inner = body.firstElementChild;
+  body.style.height = "0px";
+  body.style.transition = reduced ? "none" : "height .55s cubic-bezier(.16,1,.3,1)";
+  d.addEventListener("toggle", () => {
+    body.style.height = d.open ? inner.offsetHeight + "px" : "0px";
+  });
+});
+
+/* magnetic buttons (pointer devices only) */
+if (!reduced && matchMedia("(hover:hover) and (pointer:fine)").matches){
+  $$(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width/2) / r.width;
+      const y = (e.clientY - r.top - r.height/2) / r.height;
+      b.style.transform = `translate3d(${(x*9).toFixed(1)}px, ${(y*9).toFixed(1)}px, 0)`;
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   5b. EXPLODED BLUEPRINT
+   A wireframe cross drawn on canvas that assembles from its component
+   timbers as you scroll — upright, crossbeam, lap joint, peg, footing.
+   Pure 2D canvas: the 3D is hand-projected, so there is no WebGL and
+   nothing to download.
+   ════════════════════════════════════════════════════════════════════ */
+const PARTS = [
+  { id:"upright",   label:"Upright",    size:[0.50, 6.00, 0.45], pos:[0,  0.00, 0], blow:[ 0.0,  0.0,  0.0] },
+  { id:"crossbeam", label:"Crossbeam",  size:[3.40, 0.52, 0.42], pos:[0,  1.50, 0], blow:[ 0.0,  3.0,  0.0] },
+  { id:"lap",       label:"Lap joint",  size:[0.54, 0.56, 0.22], pos:[0,  1.50, 0.28], blow:[ 3.2,  0.6,  0.0] },
+  { id:"peg",       label:"Peg",        size:[0.16, 0.16, 0.95], pos:[0,  1.50, 0], blow:[ 0.0,  0.0,  3.4] },
+  { id:"footing",   label:"Footing",    size:[1.55, 0.50, 1.25], pos:[0, -3.10, 0], blow:[ 0.0, -2.8,  0.0] }
+];
+
+const bpCv = document.getElementById("bpcanvas");
+const bpTrack = document.getElementById("blueprint");
+const bpCtx = bpCv ? bpCv.getContext("2d") : null;
+const bpPctEl = $("#bppct"), bpRotEl = $("#bprot"), bpNEl = $("#bpn");
+
+$("#bpparts").innerHTML = PARTS.map((p,i) =>
+  `<div data-bp="${i}"><u></u>${pad(i+1)} &nbsp; ${esc(p.label)}</div>`).join("");
+const bpRows = $$("#bpparts div");
+if (bpNEl) bpNEl.textContent = PARTS.length;
+
+let bpW = 0, bpH = 0, bpDpr = 1;
+function sizeBlueprint(){
+  if (!bpCv) return;
+  bpDpr = Math.min(devicePixelRatio || 1, 2);
+  bpW = bpCv.clientWidth; bpH = bpCv.clientHeight;
+  bpCv.width = Math.round(bpW * bpDpr);
+  bpCv.height = Math.round(bpH * bpDpr);
+  bpCtx.setTransform(bpDpr, 0, 0, bpDpr, 0, 0);
+}
+
+/* rotate about Y then X, then a gentle perspective divide */
+function bpProject(x, y, z, ry, rx, scale, cx, cy){
+  const cy1 = Math.cos(ry), sy1 = Math.sin(ry);
+  const x1 =  x*cy1 + z*sy1;
+  const z1 = -x*sy1 + z*cy1;
+  const cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+  const y1 = y*cx1 - z1*sx1;
+  const z2 = y*sx1 + z1*cx1;
+  const d = 16, f = d / (d + z2);
+  return [cx + x1*scale*f, cy - y1*scale*f, z2];
+}
+
+const BOX_EDGES = [[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]];
+
+function bpCorners(part, px, py, pz, ry, rx, scale, cx, cy){
+  const [w,h,d] = part.size, hw = w/2, hh = h/2, hd = d/2;
+  const out = [];
+  for (let i = 0; i < 8; i++){
+    const sx = (i & 1) ? hw : -hw;
+    const sy = (i & 2) ? hh : -hh;
+    const sz = (i & 4) ? hd : -hd;
+    out.push(bpProject(px+sx, py+sy, pz+sz, ry, rx, scale, cx, cy));
+  }
+  return out;
+}
+
+function drawBlueprint(t){
+  if (!bpCtx || !bpW) return;
+  const ctx = bpCtx;
+  ctx.clearRect(0, 0, bpW, bpH);
+
+  const scale = Math.min(bpW, bpH) / 11;
+  const cx = bpW * (bpW > 900 ? 0.62 : 0.5);
+  /* The whole drawing climbs the frame as it assembles — around 450px of
+     travel on a laptop — and turns at a constant rate. Linear again, for the
+     same reason: an eased rotation is motionless at both ends of the pin. */
+  const cy = bpH * lerp(0.88, 0.34, t);
+  const ry = lerp(-1.25, 0.46, t);
+  const rx = lerp(0.52, 0.12, t);
+
+  /* datum axis through the upright */
+  ctx.save();
+  ctx.setLineDash([3, 6]);
+  ctx.strokeStyle = "oklch(98.5% .012 88 / .16)";
+  ctx.lineWidth = 1;
+  const a = bpProject(0, -5.2, 0, ry, rx, scale, cx, cy);
+  const b = bpProject(0,  5.2, 0, ry, rx, scale, cx, cy);
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  ctx.restore();
+
+  /* each part seats in sequence rather than all at once */
+  const order = [];
+  for (let i = 0; i < PARTS.length; i++){
+    const p = PARTS[i];
+    const local = eInOut(span(t, i * 0.10, i * 0.10 + 0.46));
+    const px = p.pos[0] + p.blow[0] * (1 - local);
+    const py = p.pos[1] + p.blow[1] * (1 - local);
+    const pz = p.pos[2] + p.blow[2] * (1 - local);
+    const pts = bpCorners(p, px, py, pz, ry, rx, scale, cx, cy);
+    const depth = pts.reduce((s, q) => s + q[2], 0) / 8;
+    order.push({ p, pts, local, depth, i, anchor: bpProject(px, py, pz, ry, rx, scale, cx, cy) });
+    if (bpRows[i]) bpRows[i].classList.toggle("on", local > 0.02 && local < 0.99);
+  }
+  order.sort((m, n) => n.depth - m.depth);  // far parts first
+
+  for (const o of order){
+    const seated = o.local > 0.985;
+    ctx.lineWidth = seated ? 1.25 : 1;
+    ctx.strokeStyle = seated
+      ? "oklch(98.5% .012 88 / .80)"
+      : `oklch(84% .13 86 / ${(0.34 + o.local * 0.4).toFixed(3)})`;
+    ctx.beginPath();
+    for (const [m, n] of BOX_EDGES){
+      ctx.moveTo(o.pts[m][0], o.pts[m][1]);
+      ctx.lineTo(o.pts[n][0], o.pts[n][1]);
+    }
+    ctx.stroke();
+
+    /* leader line + callout while the part is still out of place */
+    const fade = 1 - o.local;
+    if (fade > 0.04){
+      const dir = o.p.blow[0] >= 0 && (o.p.blow[1] !== 0 || o.p.blow[2] !== 0 || o.i === 0) ? 1 : 1;
+      const lx = o.anchor[0] + 54 * dir, ly = o.anchor[1] - 26;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, fade * 1.6);
+      ctx.strokeStyle = "oklch(72% .12 82 / .55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(o.anchor[0], o.anchor[1]);
+      ctx.lineTo(lx - 12 * dir, ly + 8);
+      ctx.lineTo(lx + 30 * dir, ly + 8);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(o.anchor[0], o.anchor[1], 2.2, 0, 6.2832);
+      ctx.fillStyle = "oklch(84% .13 86 / .9)"; ctx.fill();
+      ctx.font = "500 10px " + getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.fillStyle = "oklch(98.5% .012 88 / .8)";
+      ctx.textAlign = dir > 0 ? "left" : "right";
+      ctx.fillText(pad(o.i + 1) + "  " + o.p.label.toUpperCase(), lx - 8 * dir, ly + 3);
+      ctx.restore();
+    }
+  }
+
+  /* dimension line once it is standing */
+  const done = span(t, 0.9, 1);
+  if (done > 0.01){
+    ctx.save();
+    ctx.globalAlpha = done;
+    ctx.strokeStyle = "oklch(72% .12 82 / .5)";
+    ctx.fillStyle = "oklch(72% .12 82 / .8)";
+    ctx.lineWidth = 1;
+    const top = bpProject(-2.3, 3.0, 0, ry, rx, scale, cx, cy);
+    const bot = bpProject(-2.3, -3.1, 0, ry, rx, scale, cx, cy);
+    ctx.beginPath();
+    ctx.moveTo(top[0], top[1]); ctx.lineTo(bot[0], bot[1]);
+    ctx.moveTo(top[0]-5, top[1]); ctx.lineTo(top[0]+5, top[1]);
+    ctx.moveTo(bot[0]-5, bot[1]); ctx.lineTo(bot[0]+5, bot[1]);
+    ctx.stroke();
+    ctx.font = "500 10px " + getComputedStyle(document.body).getPropertyValue("--mono");
+    ctx.textAlign = "right";
+    ctx.fillText("ONE PIECE", top[0] - 10, (top[1] + bot[1]) / 2);
+    ctx.restore();
+  }
+
+  if (bpPctEl) bpPctEl.textContent = Math.round(t * 100) + "%";
+  if (bpRotEl) bpRotEl.textContent = (ry * 57.2958).toFixed(1) + "°";
+}
+
+/* everything the loop touches now exists — start it */
+measure(); sizeBlueprint(); damped = target; frame();
+
+/* ════════════════════════════════════════════════════════════════════
+   6. LOADER — wait for the four hero frames, then reveal
+   ════════════════════════════════════════════════════════════════════ */
+const need = [...plates, $("#bloom")];
+let done = 0;
+const fill = $("#load .trk i");
+function step(){
+  done++;
+  fill.style.width = Math.round(done / need.length * 100) + "%";
+  if (done >= need.length){
+    setTimeout(() => { $("#load").classList.add("done"); measure(); }, 260);
+  }
+}
+need.forEach(img => {
+  if (img.complete) step();
+  else { img.addEventListener("load", step); img.addEventListener("error", step); }
+});
+setTimeout(() => $("#load").classList.add("done"), 6000); // never trap the page
+})();
+</script>
+</body>
+</html>
