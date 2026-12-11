@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Valor — Church Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --gold:   oklch(72% .12 82);
+  --bronze: oklch(52% .11 65);
+  --cream:  oklch(98.5% .012 88);
+  --paper:  oklch(99.3% .006 88);
+  --ink:    oklch(20% .014 60);
+  --mute:   oklch(48% .012 60);
+  --line:   oklch(20% .014 60 / .14);
+  --hair:   oklch(20% .014 60 / .07);
+  --bad:    oklch(50% .17 28);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Lato", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:var(--serif); font-weight:700; line-height:1.15; margin:0; }
+a{ color:var(--bronze); }
+.kicker{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--mute);
+}
+.wrap{ max-width:56rem; margin:0 auto; padding:0 1.25rem 6rem; }
+
+/* chrome */
+header.bar{ border-bottom:1px solid var(--line); background:var(--paper); }
+.bar .in{
+  max-width:56rem; margin:0 auto; padding:.9rem 1.25rem;
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+}
+.bar h1{ font-size:1.05rem; letter-spacing:-.01em; }
+.bar h1 span{ color:var(--gold); }
+.who{ margin-left:auto; font-size:.82rem; color:var(--mute); text-align:right; }
+.who b{ color:var(--ink); font-weight:700; }
+nav.tabs{
+  border-bottom:1px solid var(--line); background:var(--paper);
+  position:sticky; top:0; z-index:19;
+}
+nav.tabs .in{ max-width:56rem; margin:0 auto; padding:0 1.25rem; display:flex; gap:.15rem; overflow-x:auto; }
+nav.tabs button{
+  appearance:none; border:0; background:none; cursor:pointer; white-space:nowrap;
+  font:inherit; font-size:.88rem; color:var(--mute);
+  padding:.75rem .9rem; border-bottom:2px solid transparent;
+}
+nav.tabs button[aria-current="true"]{ color:var(--ink); border-bottom-color:var(--gold); font-weight:700; }
+nav.tabs .pill{
+  display:inline-block; min-width:1.3rem; margin-left:.4rem; padding:0 .35rem;
+  border-radius:1rem; background:var(--gold); color:oklch(20% .014 60);
+  font-family:var(--mono); font-size:.68rem; line-height:1.3rem; text-align:center;
+}
+
+/* blocks */
+section.panel{ padding-top:2.2rem; }
+section.panel[hidden]{ display:none; }
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:.6rem;
+  padding:1.3rem 1.4rem; margin:0 0 1rem;
+}
+.card.open{ border-left:3px solid var(--gold); }
+.card h3{ font-size:1.05rem; }
+.lede{ color:var(--mute); margin:.3rem 0 1.6rem; max-width:44rem; }
+.f{ margin:0 0 1.05rem; }
+.f label{ display:block; font-size:.78rem; font-weight:700; letter-spacing:.03em; margin-bottom:.3rem; }
+.f .hint{ font-weight:400; color:var(--mute); letter-spacing:0; }
+.chk{ font-weight:400; font-size:.92rem; display:flex; gap:.45rem; align-items:center; }
+input, select, textarea{
+  width:100%; font:inherit; font-size:.95rem; color:var(--ink);
+  background:var(--paper); border:1px solid var(--line); border-radius:.4rem;
+  padding:.55rem .65rem;
+}
+input:focus, select:focus, textarea:focus{ outline:2px solid var(--gold); outline-offset:-1px; }
+input[type=checkbox]{ width:auto; }
+textarea{ resize:vertical; min-height:4.5rem; }
+.row{ display:grid; gap:.8rem; }
+@media (min-width:38rem){
+  .row.two{ grid-template-columns:1fr 1fr; }
+  .row.three{ grid-template-columns:1fr 1fr 1fr; }
+  .row.four{ grid-template-columns:1.4fr 1fr .8fr 1fr; }
+}
+.btn{
+  appearance:none; cursor:pointer; font:inherit; font-size:.9rem; font-weight:700;
+  border:1px solid var(--ink); background:var(--ink); color:var(--cream);
+  border-radius:.4rem; padding:.56rem 1.1rem;
+}
+.btn:hover{ background:oklch(30% .014 60); }
+.btn:disabled{ opacity:.5; cursor:default; }
+.btn.ghost{ background:none; color:var(--ink); }
+.btn.ghost:hover{ background:var(--hair); }
+.btn.danger{ border-color:var(--bad); background:none; color:var(--bad); }
+.btn.danger:hover{ background:oklch(50% .17 28 / .08); }
+.btn.sm{ font-size:.8rem; padding:.36rem .7rem; }
+.acts{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-top:1.3rem; }
+.acts.tight{ margin-top:.9rem; }
+.note{ padding:.8rem 1rem; border-radius:.45rem; font-size:.9rem; margin:0 0 1.2rem; border:1px solid var(--line); }
+.note.err{ border-color:oklch(50% .17 28 / .5); background:oklch(50% .17 28 / .07); }
+.note.ok{ border-color:oklch(48% .11 150 / .5); background:oklch(48% .11 150 / .07); }
+.note[hidden]{ display:none; }
+.meta{ font-family:var(--mono); font-size:.72rem; color:var(--mute); }
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:.65rem; letter-spacing:.08em;
+  text-transform:uppercase; border:1px solid var(--line); border-radius:1rem;
+  padding:.1rem .55rem; color:var(--mute); margin-right:.35rem;
+}
+.tag.on{ border-color:var(--gold); color:var(--bronze); }
+dl.kv{ margin:.9rem 0 0; display:grid; grid-template-columns:auto 1fr; gap:.3rem .9rem; font-size:.92rem; }
+dl.kv dt{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--mute); padding-top:.2rem;
+}
+dl.kv dd{ margin:0; }
+.empty{ color:var(--mute); padding:2.5rem 0; text-align:center; }
+.sub{ border-top:1px solid var(--hair); margin-top:1.6rem; padding-top:1.4rem; }
+.sub h3{ font-size:.95rem; margin-bottom:.9rem; }
+.sub.first{ border-top:0; margin-top:0; padding-top:0; }
+.del{ display:flex; justify-content:flex-end; margin-top:.4rem; }
+
+/* sign-in */
+#gate{ max-width:24rem; margin:14vh auto 0; padding:0 1.25rem; }
+#gate h2{ font-size:1.6rem; margin-bottom:.3rem; }
+#gate .lede{ margin-bottom:1.8rem; }
+#gate .btn{ width:100%; }
+.loading{ padding:18vh 0; text-align:center; color:var(--mute); }
+</style>
+</head>
+<body>
+
+<div id="boot" class="loading">Loading…</div>
+
+<!-- ══════════ SIGN IN ══════════ -->
+<main id="gate" hidden>
+  <p class="kicker">Valor Christian Church</p>
+  <h2>Church admin</h2>
+  <p class="lede">Sign in with the same email and password you use in the Valor app.</p>
+  <p class="note err" id="gate-err" hidden></p>
+  <form id="gate-form">
+    <div class="f">
+      <label for="g-email">Email</label>
+      <input id="g-email" type="email" autocomplete="username" required />
+    </div>
+    <div class="f">
+      <label for="g-pass">Password</label>
+      <input id="g-pass" type="password" autocomplete="current-password" required />
+    </div>
+    <div class="acts">
+      <button class="btn" type="submit" id="g-go">Sign in</button>
+    </div>
+  </form>
+  <p class="meta" style="margin-top:1.6rem">
+    Accounts are made by an administrator in the app. If you don't have one, ask Jacob.
+  </p>
+</main>
+
+<!-- ══════════ ADMIN ══════════ -->
+<div id="app" hidden>
+  <header class="bar">
+    <div class="in">
+      <h1>Valor <span>·</span> Church admin</h1>
+      <div class="who">
+        <b id="me-email"></b><br />
+        <span class="meta" id="me-role"></span>
+        &nbsp;<button class="btn ghost sm" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs"><div class="in" id="tabs"></div></nav>
+
+  <div class="wrap">
+    <p class="note ok" id="flash" hidden></p>
+    <p class="note err" id="oops" hidden></p>
+
+    <!-- ── Visits ─────────────────────────────────────────────── -->
+    <section class="panel" id="p-visits" hidden>
+      <h2>Planned visits</h2>
+      <p class="lede">
+        Everyone who filled in <em>Plan Your Visit</em> on the website. Marking one
+        handled only moves it out of this list — nothing is deleted, and nobody is
+        emailed automatically.
+      </p>
+      <div class="acts tight" style="margin-bottom:1.6rem">
+        <label class="chk"><input type="checkbox" id="v-showdone" /> Show the ones already handled</label>
+      </div>
+      <div id="visits"></div>
+    </section>
+
+    <!-- ── Church info ────────────────────────────────────────── -->
+    <section class="panel" id="p-info" hidden>
+      <h2>Church information</h2>
+      <p class="lede">
+        This is the one place these are written. The website and the app both read
+        this record, so a change here changes both.
+      </p>
+      <form id="info-form">
+        <div class="card">
+          <div class="f">
+            <label for="s-tagline">Tagline</label>
+            <input id="s-tagline" />
+          </div>
+          <div class="f">
+            <label for="s-mission">Mission</label>
+            <textarea id="s-mission"></textarea>
+          </div>
+          <div class="f">
+            <label for="s-vision">Vision</label>
+            <textarea id="s-vision"></textarea>
+          </div>
+          <div class="row two">
+            <div class="f">
+              <label for="s-address">Address</label>
+              <input id="s-address" />
+            </div>
+            <div class="f">
+              <label for="s-phone">Phone</label>
+              <input id="s-phone" />
+            </div>
+          </div>
+          <div class="f" style="margin-bottom:0">
+            <label for="s-email">Email <span class="hint">— shown on the website, and where a failed visit form sends people</span></label>
+            <input id="s-email" type="email" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Regular gatherings</h3>
+          <p class="lede" style="margin-bottom:1.3rem">
+            The weekly rhythm. The website works out the actual dates from the day
+            and time, so you never type a date here.
+          </p>
+          <div id="times"></div>
+          <div class="acts tight">
+            <button class="btn ghost sm" type="button" id="time-add">Add a gathering</button>
+          </div>
+        </div>
+
+        <div class="acts">
+          <button class="btn" type="submit" id="info-save">Save church information</button>
+          <span class="meta" id="info-when"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ── Schedule changes ───────────────────────────────────── -->
+    <section class="panel" id="p-dates" hidden>
+      <h2>Changes to the schedule</h2>
+      <p class="lede">
+        Departures from the weekly rhythm, by date — a week in a different room, a
+        week with no service, or a one-off gathering like Christmas Eve Eve. The
+        website stops offering a cancelled date in the visit form straight away.
+      </p>
+      <form id="dates-form">
+        <div class="card">
+          <h3>A regular gathering, changed or cancelled</h3>
+          <div id="excs"></div>
+          <div class="acts tight">
+            <button class="btn ghost sm" type="button" id="exc-add">Add a change</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>A one-off gathering</h3>
+          <div id="specs"></div>
+          <div class="acts tight">
+            <button class="btn ghost sm" type="button" id="spec-add">Add a one-off</button>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn" type="submit" id="dates-save">Save schedule changes</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ── Announcements ──────────────────────────────────────── -->
+    <section class="panel" id="p-ann" hidden>
+      <h2>Announcements</h2>
+      <p class="lede">
+        Two separate decisions: whether this goes to everyone's phone, and whether
+        it appears on the public website. Neither is implied by the other.
+      </p>
+      <form id="ann-form" class="card">
+        <h3>Post an announcement</h3>
+        <div class="f" style="margin-top:1rem">
+          <label for="a-title">Title</label>
+          <input id="a-title" maxlength="120" required />
+        </div>
+        <div class="f">
+          <label for="a-body">Message</label>
+          <textarea id="a-body" maxlength="2000" required></textarea>
+        </div>
+        <div class="row two">
+          <div class="f">
+            <label for="a-expires">Stays up until <span class="hint">— leave blank for one day</span></label>
+            <input id="a-expires" type="date" />
+          </div>
+          <div class="f">
+            <label>Where it goes</label>
+            <label class="chk" style="margin-bottom:.35rem">
+              <input type="checkbox" id="a-push" checked /> Send a push notification
+            </label>
+            <label class="chk">
+              <input type="checkbox" id="a-web" /> Show on the public website
+            </label>
+          </div>
+        </div>
+        <p class="note err" id="a-warn" hidden></p>
+        <div class="acts">
+          <button class="btn" type="submit" id="a-post">Post announcement</button>
+        </div>
+      </form>
+      <div class="sub">
+        <h3>Posted</h3>
+        <div id="anns"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* ════════════════════════════════════════════════════════════════════
+   The app's own Supabase project. The anon key belongs in a page like
+   this one — row-level security, not secrecy, decides who may change
+   what, and is_admin()/is_staff() are enforced in the database. This
+   screen cannot grant more than those rules already allow.
+   ════════════════════════════════════════════════════════════════════ */
+const SB_URL  = "https://zkiojohdvlvspwwuwlom.supabase.co";
+const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpraW9qb2hkdmx2c3B3d3V3bG9tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ5MTk2NDksImV4cCI6MjEwMDQ5NTY0OX0.NqNoW8S5inXNQUCoqxSekXxlyZjYMiBh2EtJPYAqj-8";
+
+const sb = createClient(SB_URL, SB_ANON);
+
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+const TZ = "America/Phoenix";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+function fmtWhen(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleString("en-US", {
+    timeZone: TZ, weekday:"long", month:"long", day:"numeric",
+    hour:"numeric", minute:"2-digit"
+  });
+}
+function fmtDay(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleString("en-US", { timeZone: TZ, month:"short", day:"numeric", year:"numeric" });
+}
+const slug = s => String(s || "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+
+function flash(msg){
+  const el = $("#flash");
+  el.textContent = msg; el.hidden = false;
+  $("#oops").hidden = true;
+  clearTimeout(flash.t);
+  flash.t = setTimeout(() => { el.hidden = true; }, 6000);
+}
+function oops(msg, e){
+  const el = $("#oops");
+  el.textContent = msg + (e ? " (" + (e.message || e) + ")" : "");
+  el.hidden = false;
+  $("#flash").hidden = true;
+  if (e) console.error(msg, e);
+  el.scrollIntoView({ block:"nearest", behavior:"smooth" });
+}
+
+/* ── state ───────────────────────────────────────────────────────── */
+let ME = null;      // { id, email, role }
+let TIMES = [];     // working copy of service_times
+let EXCS  = [];     // working copy of exceptions
+let SPECS = [];     // working copy of specials
+
+/* ════════════════════════════════════════════════════════════════════
+   SIGN IN
+   ════════════════════════════════════════════════════════════════════ */
+$("#gate-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#g-go"), err = $("#gate-err");
+  err.hidden = true;
+  btn.disabled = true; btn.textContent = "Signing in…";
+  try {
+    const { error } = await sb.auth.signInWithPassword({
+      email: $("#g-email").value.trim(),
+      password: $("#g-pass").value
+    });
+    if (error) throw error;
+    await start();
+  } catch (ex) {
+    // Deliberately not Supabase's own wording: that distinguishes a wrong
+    // password from an address with no account, which is nobody's business.
+    err.textContent = "That email and password didn't match an account.";
+    err.hidden = false;
+    console.error(ex);
+  } finally {
+    btn.disabled = false; btn.textContent = "Sign in";
+  }
+});
+
+$("#signout").addEventListener("click", async () => {
+  await sb.auth.signOut();
+  location.reload();
+});
+
+function showGate(msg){
+  $("#boot").hidden = true;
+  $("#app").hidden = true;
+  $("#gate").hidden = false;
+  if (msg){ $("#gate-err").textContent = msg; $("#gate-err").hidden = false; }
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   BOOT
+   ════════════════════════════════════════════════════════════════════ */
+async function start(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showGate();
+
+  // The role lives in profiles, and RLS lets you read your own row.
+  const { data: prof, error } = await sb
+    .from("profiles").select("id, role, full_name")
+    .eq("id", session.user.id).single();
+
+  if (error){
+    await sb.auth.signOut();
+    return showGate("We couldn't load your account. Please try again.");
+  }
+  if (!prof || (prof.role !== "admin" && prof.role !== "pastor")){
+    await sb.auth.signOut();
+    return showGate("That account isn't a staff account, so there is nothing here to edit.");
+  }
+
+  ME = { id: prof.id, email: session.user.email, role: prof.role };
+  $("#me-email").textContent = ME.email;
+  $("#me-role").textContent  = ME.role === "admin" ? "Administrator" : "Pastor";
+
+  $("#boot").hidden = true;
+  $("#gate").hidden = true;
+  $("#app").hidden = false;
+
+  // Yesterday is never a sensible "stays up until".
+  $("#a-expires").min = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
+
+  buildTabs();
+  await Promise.all([loadVisits(), loadSettings(), loadAnns()]);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   TABS
+   ════════════════════════════════════════════════════════════════════ */
+const TABS = [
+  { id:"visits", label:"Visits",           panel:"#p-visits" },
+  { id:"info",   label:"Church info",      panel:"#p-info"   },
+  { id:"dates",  label:"Schedule changes", panel:"#p-dates"  },
+  { id:"ann",    label:"Announcements",    panel:"#p-ann"    }
+];
+
+function buildTabs(){
+  $("#tabs").innerHTML = TABS.map(t =>
+    `<button type="button" data-tab="${t.id}">${esc(t.label)}` +
+    (t.id === "visits" ? `<span class="pill" id="vcount" hidden></span>` : "") +
+    `</button>`).join("");
+  $$("#tabs button").forEach(b =>
+    b.addEventListener("click", () => showTab(b.dataset.tab)));
+  showTab(location.hash.replace("#", "") || "visits");
+}
+function showTab(id){
+  if (!TABS.some(t => t.id === id)) id = "visits";
+  TABS.forEach(t => { $(t.panel).hidden = t.id !== id; });
+  $$("#tabs button").forEach(b =>
+    b.setAttribute("aria-current", String(b.dataset.tab === id)));
+  history.replaceState(null, "", "#" + id);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   VISITS
+   ════════════════════════════════════════════════════════════════════ */
+$("#v-showdone").addEventListener("change", loadVisits);
+
+async function loadVisits(){
+  const showDone = $("#v-showdone").checked;
+  let q = sb.from("visit_requests")
+    .select("*").order("created_at", { ascending:false }).limit(200);
+  if (!showDone) q = q.is("handled_at", null);
+
+  const { data, error } = await q;
+  if (error) return oops("Couldn't load the planned visits.", error);
+
+  // The badge counts the open ones, whatever the list happens to be showing.
+  const { count } = await sb.from("visit_requests")
+    .select("id", { count:"exact", head:true }).is("handled_at", null);
+  const pill = $("#vcount");
+  pill.textContent = count ?? 0;
+  pill.hidden = !count;
+
+  const el = $("#visits");
+  if (!data || data.length === 0){
+    el.innerHTML = `<p class="empty">${showDone
+      ? "Nothing here yet."
+      : "No one is waiting on a reply. Anything new will appear here."}</p>`;
+    return;
+  }
+
+  el.innerHTML = data.map(v => {
+    const kids = v.children && v.children !== "none"
+      ? (v.children === "1" ? "1 child" : v.children + " children") : "";
+    return `<div class="card${v.handled_at ? "" : " open"}">
+      <h3>${esc(v.name)}</h3>
+      <p class="meta">Asked ${esc(fmtDay(v.created_at))}${
+        v.handled_at ? " · handled " + esc(fmtDay(v.handled_at)) : ""}</p>
+      <dl class="kv">
+        <dt>Coming</dt><dd>${esc(fmtWhen(v.gathering_at))}</dd>
+        <dt>Email</dt><dd><a href="mailto:${esc(v.email)}">${esc(v.email)}</a></dd>
+        ${v.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(v.phone)}">${esc(v.phone)}</a></dd>` : ""}
+        ${kids  ? `<dt>Children</dt><dd>${esc(kids)}</dd>` : ""}
+        ${v.heard ? `<dt>Heard via</dt><dd>${esc(v.heard)}</dd>` : ""}
+        ${v.note  ? `<dt>Note</dt><dd>${esc(v.note)}</dd>` : ""}
+      </dl>
+      ${v.handled_at ? "" : `<div class="acts tight">
+        <button class="btn sm" type="button" data-handle="${esc(v.id)}">Mark handled</button>
+      </div>`}
+    </div>`;
+  }).join("");
+
+  $$("#visits [data-handle]").forEach(b =>
+    b.addEventListener("click", () => markHandled(b.dataset.handle, b)));
+}
+
+async function markHandled(id, btn){
+  btn.disabled = true; btn.textContent = "Saving…";
+  const { error } = await sb.from("visit_requests")
+    .update({ handled_at: new Date().toISOString(), handled_by: ME.id })
+    .eq("id", id);
+  if (error){
+    btn.disabled = false; btn.textContent = "Mark handled";
+    return oops("Couldn't mark that handled.", error);
+  }
+  flash("Marked handled.");
+  await loadVisits();
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   CHURCH INFO + SERVICE TIMES
+   ════════════════════════════════════════════════════════════════════ */
+async function loadSettings(){
+  const { data, error } = await sb.from("church_settings").select("*").eq("id", 1).single();
+  if (error) return oops("Couldn't load the church record.", error);
+
+  $("#s-tagline").value = data.tagline ?? "";
+  $("#s-mission").value = data.mission ?? "";
+  $("#s-vision").value  = data.vision  ?? "";
+  $("#s-address").value = data.address ?? "";
+  $("#s-email").value   = data.email   ?? "";
+  $("#s-phone").value   = data.phone   ?? "";
+  $("#info-when").textContent = data.updated_at ? "Last changed " + fmtDay(data.updated_at) : "";
+
+  TIMES = (Array.isArray(data.service_times) ? structuredClone(data.service_times) : [])
+    .map(hydrateTime);
+  EXCS  = Array.isArray(data.exceptions)    ? structuredClone(data.exceptions)    : [];
+  SPECS = Array.isArray(data.specials)      ? structuredClone(data.specials)      : [];
+  renderTimes(); renderExcs(); renderSpecs();
+
+  // Only an admin may write this record (phase8-settings.sql). A pastor can
+  // look, so say so rather than letting them type and then be refused.
+  if (ME.role !== "admin"){
+    $$("#info-form input, #info-form select, #info-form textarea, #info-form button")
+      .forEach(x => { x.disabled = true; });
+    $$("#dates-form input, #dates-form select, #dates-form textarea, #dates-form button")
+      .forEach(x => { x.disabled = true; });
+    $("#info-when").textContent += " · only an administrator can change this";
+  }
+}
+
+/* Rows written before this screen existed hold only { label, time } — the app
+   never needed the day and hour as numbers, because it just prints the string.
+   Read them back out of that string, or the editor would open showing Sunday
+   12:00 AM for a Saturday 4 PM service and then save that over the real text. */
+function hydrateTime(t){
+  const o = { minutes: 60, show_end: false, ...t };
+  const src = String(t.time ?? "");
+
+  if (o.dow === undefined || o.dow === null || o.dow === ""){
+    const d = DAYS.findIndex(name => new RegExp("\\b" + name + "\\b", "i").test(src));
+    o.dow = d >= 0 ? d : 0;
+  }
+
+  const clock = [...src.matchAll(/(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)/gi)].map(m => {
+    let h = Number(m[1]) % 12;
+    if (/p/i.test(m[3])) h += 12;
+    return h * 60 + Number(m[2]);
+  });
+
+  if ((o.hour === undefined || o.hour === null || o.hour === "") && clock.length){
+    o.hour = Math.floor(clock[0] / 60);
+    o.minute = clock[0] % 60;
+  }
+  o.hour   = Number(o.hour)   || 0;
+  o.minute = Number(o.minute) || 0;
+
+  // A written end time tells us both that it should keep showing one and how
+  // long the gathering runs — better evidence than any default.
+  if (clock.length > 1 && !t.show_end){
+    o.show_end = true;
+    const span = clock[1] - clock[0];
+    if (span > 0 && !t.minutes) o.minutes = span;
+  }
+  o.minutes = Number(o.minutes) || 60;
+  if (!o.key) o.key = slug(o.label);
+  return o;
+}
+
+/* The app shows service_times[].time as a plain string, so it is written
+   here rather than guessed at: the structured fields drive the website's
+   dates, and `time` is what a phone displays. One editor produces both. */
+function timeString(t){
+  const h12 = h => (h % 12) || 12;
+  const ap  = h => (h < 12 ? "AM" : "PM");
+  const pad = n => String(n).padStart(2, "0");
+  const day = DAYS[Number(t.dow)] ?? "";
+  const start = `${h12(Number(t.hour))}:${pad(Number(t.minute) || 0)} ${ap(Number(t.hour))}`;
+  if (!t.show_end || !Number(t.minutes)) return `${day} · ${start}`;
+  const endM = Number(t.hour) * 60 + (Number(t.minute) || 0) + Number(t.minutes);
+  const eh = Math.floor(endM / 60) % 24, em = endM % 60;
+  return `${day} · ${start} – ${h12(eh)}:${pad(em)} ${ap(eh)}`;
+}
+
+function renderTimes(){
+  const el = $("#times");
+  if (TIMES.length === 0){ el.innerHTML = `<p class="empty">No gatherings yet.</p>`; return; }
+  el.innerHTML = TIMES.map((t, i) => `
+    <div class="sub${i === 0 ? " first" : ""}">
+      <div class="row two">
+        <div class="f">
+          <label for="t-label-${i}">Name</label>
+          <input id="t-label-${i}" data-t="${i}" data-k="label" value="${esc(t.label ?? "")}" />
+        </div>
+        <div class="f">
+          <label for="t-loc-${i}">Where</label>
+          <input id="t-loc-${i}" data-t="${i}" data-k="location" value="${esc(t.location ?? "")}" />
+        </div>
+      </div>
+      <div class="row four">
+        <div class="f">
+          <label for="t-dow-${i}">Day</label>
+          <select id="t-dow-${i}" data-t="${i}" data-k="dow">
+            ${DAYS.map((d, n) => `<option value="${n}"${Number(t.dow) === n ? " selected" : ""}>${d}</option>`).join("")}
+          </select>
+        </div>
+        <div class="f">
+          <label for="t-start-${i}">Starts</label>
+          <input id="t-start-${i}" type="time" data-t="${i}" data-k="start"
+                 value="${pad2(t.hour)}:${pad2(t.minute)}" />
+        </div>
+        <div class="f">
+          <label for="t-mins-${i}">Minutes</label>
+          <input id="t-mins-${i}" type="number" min="0" max="600" step="5"
+                 data-t="${i}" data-k="minutes" value="${Number(t.minutes ?? 60)}" />
+        </div>
+        <div class="f">
+          <label>Shows as</label>
+          <p class="meta" id="t-prev-${i}" style="margin:.5rem 0 0">${esc(timeString(t))}</p>
+          <label class="chk" style="font-size:.82rem; margin-top:.3rem">
+            <input type="checkbox" data-t="${i}" data-k="show_end"${t.show_end ? " checked" : ""} /> with end time
+          </label>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="f" style="margin-bottom:0">
+          <label class="chk" style="margin-top:.4rem">
+            <input type="checkbox" data-t="${i}" data-k="paused"${t.paused ? " checked" : ""} /> On break
+          </label>
+        </div>
+        <div class="f" style="margin-bottom:0">
+          <label for="t-res-${i}">Resumes <span class="hint">— e.g. mid-January</span></label>
+          <input id="t-res-${i}" data-t="${i}" data-k="resumes" value="${esc(t.resumes ?? "")}" />
+        </div>
+      </div>
+      <div class="del"><button class="btn danger sm" type="button" data-trm="${i}">Take this gathering off</button></div>
+    </div>`).join("");
+
+  $$("#times [data-t]").forEach(inp => inp.addEventListener("input", () => {
+    const i = +inp.dataset.t, k = inp.dataset.k, t = TIMES[i];
+    if (k === "start"){
+      const [h, m] = inp.value.split(":").map(Number);
+      t.hour = h || 0; t.minute = m || 0;
+    } else if (k === "paused" || k === "show_end"){
+      t[k] = inp.checked;
+    } else if (k === "dow" || k === "minutes"){
+      t[k] = Number(inp.value);
+    } else {
+      t[k] = inp.value;
+    }
+    const prev = $("#t-prev-" + i);
+    if (prev) prev.textContent = timeString(t);
+  }));
+  $$("#times [data-trm]").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.trm;
+    if (!confirm(`Take "${TIMES[i].label || "this gathering"}" off the website and the app?`)) return;
+    TIMES.splice(i, 1); renderTimes();
+  }));
+}
+function pad2(n){ return String(Number(n) || 0).padStart(2, "0"); }
+
+$("#time-add").addEventListener("click", () => {
+  TIMES.push({ key:"", label:"", dow:0, hour:10, minute:0, minutes:60, location:"", show_end:false });
+  renderTimes();
+});
+
+$("#info-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#info-save");
+
+  for (const t of TIMES){
+    if (!String(t.label || "").trim())
+      return oops("Every gathering needs a name before this can be saved.");
+  }
+
+  // `key` is how the website refers to a gathering, so an existing one is kept
+  // and a new one derived from the name — nothing on the site gets re-pointed.
+  // The two the website asks for by name get that name, because the rows the
+  // app has been running on since launch carry no key at all: without this,
+  // the weekend service would save as "weekend-service" and the page that
+  // looks up "weekend" would never find it again.
+  const webKey = label => {
+    const l = String(label || "").toLowerCase();
+    if (/disciple/.test(l)) return "discipleship";
+    if (/weekend|worship|sunday|gathering/.test(l)) return "weekend";
+    return slug(label);
+  };
+  const times = TIMES.map(t => ({
+    ...t,
+    key: t.key || webKey(t.label),
+    dow: Number(t.dow) || 0,
+    hour: Number(t.hour) || 0,
+    minute: Number(t.minute) || 0,
+    minutes: Number(t.minutes) || 0,
+    time: timeString(t)
+  }));
+
+  btn.disabled = true; btn.textContent = "Saving…";
+  const { error } = await sb.from("church_settings").update({
+    tagline: $("#s-tagline").value.trim() || null,
+    mission: $("#s-mission").value.trim() || null,
+    vision:  $("#s-vision").value.trim()  || null,
+    address: $("#s-address").value.trim() || null,
+    email:   $("#s-email").value.trim()   || null,
+    phone:   $("#s-phone").value.trim()   || null,
+    service_times: times,
+    updated_at: new Date().toISOString()
+  }).eq("id", 1);
+  btn.disabled = false; btn.textContent = "Save church information";
+
+  if (error) return oops("Couldn't save the church record.", error);
+  flash("Saved. The website and the app both read this straight away.");
+  await loadSettings();
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   SCHEDULE CHANGES
+   ════════════════════════════════════════════════════════════════════ */
+function renderExcs(){
+  const el = $("#excs");
+  if (EXCS.length === 0){
+    el.innerHTML = `<p class="empty">Nothing changed. Every gathering runs as usual.</p>`;
+    return;
+  }
+  el.innerHTML = EXCS.map((x, i) => `
+    <div class="sub${i === 0 ? " first" : ""}">
+      <div class="row three">
+        <div class="f">
+          <label for="x-date-${i}">Date</label>
+          <input id="x-date-${i}" type="date" data-x="${i}" data-k="date" value="${esc(x.date ?? "")}" />
+        </div>
+        <div class="f">
+          <label for="x-loc-${i}">Different room <span class="hint">— optional</span></label>
+          <input id="x-loc-${i}" data-x="${i}" data-k="location" value="${esc(x.location ?? "")}" />
+        </div>
+        <div class="f">
+          <label class="chk" style="margin-top:1.5rem">
+            <input type="checkbox" data-x="${i}" data-k="cancelled"${x.cancelled ? " checked" : ""} /> No gathering that day
+          </label>
+        </div>
+      </div>
+      <div class="f" style="margin-bottom:0">
+        <label for="x-note-${i}">Note shown on the website <span class="hint">— optional</span></label>
+        <input id="x-note-${i}" data-x="${i}" data-k="note" value="${esc(x.note ?? "")}" />
+      </div>
+      <div class="del"><button class="btn danger sm" type="button" data-xrm="${i}">Take this change off</button></div>
+    </div>`).join("");
+
+  $$("#excs [data-x]").forEach(inp => inp.addEventListener("input", () => {
+    const x = EXCS[+inp.dataset.x], k = inp.dataset.k;
+    x[k] = k === "cancelled" ? inp.checked : inp.value;
+  }));
+  $$("#excs [data-xrm]").forEach(b => b.addEventListener("click", () => {
+    EXCS.splice(+b.dataset.xrm, 1); renderExcs();
+  }));
+}
+$("#exc-add").addEventListener("click", () => {
+  EXCS.push({ date:"", cancelled:false, location:"", note:"" }); renderExcs();
+});
+
+function renderSpecs(){
+  const el = $("#specs");
+  if (SPECS.length === 0){ el.innerHTML = `<p class="empty">No one-off gatherings.</p>`; return; }
+  el.innerHTML = SPECS.map((s, i) => `
+    <div class="sub${i === 0 ? " first" : ""}">
+      <div class="row two">
+        <div class="f">
+          <label for="q-label-${i}">Name</label>
+          <input id="q-label-${i}" data-q="${i}" data-k="label" value="${esc(s.label ?? "")}" />
+        </div>
+        <div class="f">
+          <label for="q-loc-${i}">Where</label>
+          <input id="q-loc-${i}" data-q="${i}" data-k="location" value="${esc(s.location ?? "")}" />
+        </div>
+      </div>
+      <div class="row three">
+        <div class="f">
+          <label for="q-date-${i}">Date</label>
+          <input id="q-date-${i}" type="date" data-q="${i}" data-k="date" value="${esc(s.date ?? "")}" />
+        </div>
+        <div class="f">
+          <label for="q-start-${i}">Starts</label>
+          <input id="q-start-${i}" type="time" data-q="${i}" data-k="start"
+                 value="${pad2(s.hour ?? 18)}:${pad2(s.minute)}" />
+        </div>
+        <div class="f">
+          <label for="q-mins-${i}">Minutes</label>
+          <input id="q-mins-${i}" type="number" min="0" max="600" step="5"
+                 data-q="${i}" data-k="minutes" value="${Number(s.minutes ?? 60)}" />
+        </div>
+      </div>
+      <div class="f" style="margin-bottom:0">
+        <label for="q-note-${i}">Note <span class="hint">— optional</span></label>
+        <input id="q-note-${i}" data-q="${i}" data-k="note" value="${esc(s.note ?? "")}" />
+      </div>
+      <div class="del"><button class="btn danger sm" type="button" data-qrm="${i}">Take this gathering off</button></div>
+    </div>`).join("");
+
+  $$("#specs [data-q]").forEach(inp => inp.addEventListener("input", () => {
+    const s = SPECS[+inp.dataset.q], k = inp.dataset.k;
+    if (k === "start"){
+      const [h, m] = inp.value.split(":").map(Number);
+      s.hour = h || 0; s.minute = m || 0;
+    } else if (k === "minutes"){
+      s.minutes = Number(inp.value);
+    } else {
+      s[k] = inp.value;
+    }
+  }));
+  $$("#specs [data-qrm]").forEach(b => b.addEventListener("click", () => {
+    SPECS.splice(+b.dataset.qrm, 1); renderSpecs();
+  }));
+}
+$("#spec-add").addEventListener("click", () => {
+  SPECS.push({ date:"", label:"", hour:18, minute:0, minutes:60, location:"", note:"" });
+  renderSpecs();
+});
+
+$("#dates-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#dates-save");
+
+  for (const x of EXCS) if (!x.date) return oops("Every change needs a date.");
+  for (const s of SPECS){
+    if (!s.date) return oops("Every one-off gathering needs a date.");
+    if (!String(s.label || "").trim()) return oops("Every one-off gathering needs a name.");
+  }
+
+  btn.disabled = true; btn.textContent = "Saving…";
+  const { error } = await sb.from("church_settings").update({
+    exceptions: EXCS,
+    specials: SPECS.map(s => ({ ...s, minutes: Number(s.minutes) || 0 })),
+    updated_at: new Date().toISOString()
+  }).eq("id", 1);
+  btn.disabled = false; btn.textContent = "Save schedule changes";
+
+  if (error) return oops("Couldn't save the schedule changes.", error);
+  flash("Saved. A cancelled date stops being offered on the website straight away.");
+  await loadSettings();
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   ANNOUNCEMENTS
+   ════════════════════════════════════════════════════════════════════ */
+async function loadAnns(){
+  const { data, error } = await sb.from("announcements")
+    .select("*").order("created_at", { ascending:false }).limit(50);
+  if (error) return oops("Couldn't load the announcements.", error);
+
+  const el = $("#anns");
+  if (!data || data.length === 0){ el.innerHTML = `<p class="empty">Nothing posted yet.</p>`; return; }
+
+  const now = Date.now();
+  el.innerHTML = data.map(a => {
+    const gone = a.expires_at && new Date(a.expires_at).getTime() < now;
+    return `<div class="card">
+      <h3>${esc(a.title)}</h3>
+      <p class="meta">Posted ${esc(fmtDay(a.created_at))}${
+        a.expires_at ? (gone ? " · came down " : " · comes down ") + esc(fmtDay(a.expires_at)) : ""}</p>
+      <p style="margin:.7rem 0 1rem; white-space:pre-wrap">${esc(a.body)}</p>
+      <p style="margin:0">
+        <span class="tag${a.push_to_app ? " on" : ""}">${a.push_to_app ? "pushed to phones" : "posted quietly"}</span>
+        <span class="tag${a.public_web ? " on" : ""}">${a.public_web ? "on the website" : "not on the website"}</span>
+        ${gone ? `<span class="tag">expired</span>` : ""}
+      </p>
+      ${ME.role === "admin" ? `<div class="acts tight">
+        <button class="btn ghost sm" type="button" data-web="${esc(a.id)}" data-to="${a.public_web ? "0" : "1"}">
+          ${a.public_web ? "Take off the website" : "Put on the website"}
+        </button>
+        <button class="btn danger sm" type="button" data-arm="${esc(a.id)}">Delete</button>
+      </div>` : ""}
+    </div>`;
+  }).join("");
+
+  $$("#anns [data-web]").forEach(b => b.addEventListener("click", async () => {
+    b.disabled = true;
+    const { error } = await sb.from("announcements")
+      .update({ public_web: b.dataset.to === "1" }).eq("id", b.dataset.web);
+    if (error){ b.disabled = false; return oops("Couldn't change that.", error); }
+    flash(b.dataset.to === "1" ? "Now on the website." : "Taken off the website.");
+    await loadAnns();
+  }));
+
+  $$("#anns [data-arm]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm("Delete this announcement? It disappears from the app and the website. A push already sent cannot be recalled.")) return;
+    b.disabled = true;
+    const { error } = await sb.from("announcements").delete().eq("id", b.dataset.arm);
+    if (error){ b.disabled = false; return oops("Couldn't delete that.", error); }
+    flash("Deleted.");
+    await loadAnns();
+  }));
+}
+
+$("#ann-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#a-post"), warn = $("#a-warn");
+  warn.hidden = true;
+
+  const title = $("#a-title").value.trim();
+  const body  = $("#a-body").value.trim();
+  const push  = $("#a-push").checked;
+  const web   = $("#a-web").checked;
+  const day   = $("#a-expires").value;
+  if (!title || !body) return;
+
+  // expires_at is NOT NULL with a one-day default (phase24), so a blank date
+  // means "leave the column out and let the database decide" — never null,
+  // which the insert would refuse, and never "forever", which doesn't exist.
+  const row = { title, body, push_to_app: push, public_web: web };
+  if (day){
+    // End of that day in Arizona: "up until the 24th" includes the 24th.
+    const d = new Date(day + "T23:59:59-07:00");
+    if (Number.isNaN(d.getTime())){
+      warn.textContent = "That date didn't make sense.";
+      warn.hidden = false;
+      return;
+    }
+    if (d.getTime() < Date.now()){
+      warn.textContent = "That date has already passed, so the announcement would come down the moment it went up.";
+      warn.hidden = false;
+      return;
+    }
+    row.expires_at = d.toISOString();
+  }
+
+  // A quiet post interrupts nobody and can be deleted again. A push reaches
+  // every phone and cannot be unsent, so only that one is confirmed.
+  if (push && !confirm(
+    "Send to the whole congregation?\n\n" +
+    "This pushes a notification to everyone who has the app installed and " +
+    "announcements turned on. It can't be unsent.")) return;
+
+  btn.disabled = true; btn.textContent = "Posting…";
+  const { error } = await sb.from("announcements").insert(row);
+  btn.disabled = false; btn.textContent = "Post announcement";
+
+  if (error) return oops("Couldn't post that announcement.", error);
+
+  $("#ann-form").reset();
+  $("#a-push").checked = true;
+  $("#a-web").checked  = false;
+  flash(push
+    ? "Posted, and on its way to everyone's phone."
+    : "Posted quietly — no notification was sent.");
+  await loadAnns();
+});
+
+/* ── go ──────────────────────────────────────────────────────────── */
+start().catch(ex => {
+  console.error(ex);
+  showGate("Something went wrong loading this page.");
+});
+</script>
+</body>
+</html>
