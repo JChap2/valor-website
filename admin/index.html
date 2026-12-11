@@ -197,6 +197,20 @@ dl.kv dd{ margin:0; }
       <div id="visits"></div>
     </section>
 
+    <!-- ── Prayer ─────────────────────────────────────────────── -->
+    <section class="panel" id="p-prayer" hidden>
+      <h2>Prayer requests</h2>
+      <p class="lede">
+        Everyone who asked for prayer on the website. Only pastors and admins can
+        open this page, and what people wrote is never put in a notification — so
+        this is the only place it is read. Please treat it that way.
+      </p>
+      <div class="acts tight" style="margin-bottom:1.6rem">
+        <label class="chk"><input type="checkbox" id="pr-showdone" /> Show the ones already prayed for</label>
+      </div>
+      <div id="prayers"></div>
+    </section>
+
     <!-- ── Church info ────────────────────────────────────────── -->
     <section class="panel" id="p-info" hidden>
       <h2>Church information</h2>
@@ -460,7 +474,7 @@ async function start(){
   $("#a-expires").min = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 
   buildTabs();
-  await Promise.all([loadVisits(), loadSettings(), loadAnns()]);
+  await Promise.all([loadVisits(), loadPrayers(), loadSettings(), loadAnns()]);
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -470,6 +484,7 @@ const TABS = [
   { id:"visits", label:"Visits",           panel:"#p-visits" },
   { id:"info",   label:"Church info",      panel:"#p-info"   },
   { id:"dates",  label:"Schedule changes", panel:"#p-dates"  },
+  { id:"prayer", label:"Prayer",           panel:"#p-prayer" },
   { id:"ann",    label:"Announcements",    panel:"#p-ann"    }
 ];
 
@@ -477,6 +492,7 @@ function buildTabs(){
   $("#tabs").innerHTML = TABS.map(t =>
     `<button type="button" data-tab="${t.id}">${esc(t.label)}` +
     (t.id === "visits" ? `<span class="pill" id="vcount" hidden></span>` : "") +
+    (t.id === "prayer" ? `<span class="pill" id="pcount" hidden></span>` : "") +
     `</button>`).join("");
   $$("#tabs button").forEach(b =>
     b.addEventListener("click", () => showTab(b.dataset.tab)));
@@ -555,6 +571,71 @@ async function markHandled(id, btn){
   }
   flash("Marked handled.");
   await loadVisits();
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   PRAYER REQUESTS
+   ════════════════════════════════════════════════════════════════════ */
+$("#pr-showdone").addEventListener("change", loadPrayers);
+
+async function loadPrayers(){
+  const showDone = $("#pr-showdone").checked;
+  let q = sb.from("prayer_requests")
+    .select("*").order("created_at", { ascending:false }).limit(200);
+  if (!showDone) q = q.is("handled_at", null);
+
+  const { data, error } = await q;
+  if (error) return oops("Couldn't load the prayer requests.", error);
+
+  const { count } = await sb.from("prayer_requests")
+    .select("id", { count:"exact", head:true }).is("handled_at", null);
+  const pill = $("#pcount");
+  pill.textContent = count ?? 0;
+  pill.hidden = !count;
+
+  const el = $("#prayers");
+  if (!data || data.length === 0){
+    el.innerHTML = `<p class="empty">${showDone
+      ? "Nothing here yet."
+      : "Nothing waiting. Anything new will appear here."}</p>`;
+    return;
+  }
+
+  el.innerHTML = data.map(p => {
+    // A request with no name was asked anonymously, on purpose. Say so
+    // plainly rather than printing an empty heading.
+    const who = (p.name || "").trim() || "Asked anonymously";
+    return `<div class="card${p.handled_at ? "" : " open"}">
+      <h3>${esc(who)}</h3>
+      <p class="meta">Asked ${esc(fmtDay(p.created_at))}${
+        p.handled_at ? " · prayed for " + esc(fmtDay(p.handled_at)) : ""}${
+        p.contact_ok ? " · would like someone to follow up" : ""}</p>
+      <dl class="kv">
+        <dt>Request</dt><dd>${esc(p.request)}</dd>
+        ${p.email ? `<dt>Email</dt><dd><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></dd>` : ""}
+        ${p.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(p.phone)}">${esc(p.phone)}</a></dd>` : ""}
+      </dl>
+      ${p.handled_at ? "" : `<div class="acts tight">
+        <button class="btn sm" type="button" data-prayed="${esc(p.id)}">Mark prayed for</button>
+      </div>`}
+    </div>`;
+  }).join("");
+
+  $$("#prayers [data-prayed]").forEach(b =>
+    b.addEventListener("click", () => markPrayed(b.dataset.prayed, b)));
+}
+
+async function markPrayed(id, btn){
+  btn.disabled = true; btn.textContent = "Saving…";
+  const { error } = await sb.from("prayer_requests")
+    .update({ handled_at: new Date().toISOString(), handled_by: ME.id })
+    .eq("id", id);
+  if (error){
+    btn.disabled = false; btn.textContent = "Mark prayed for";
+    return oops("Couldn't mark that prayed for.", error);
+  }
+  flash("Marked prayed for.");
+  await loadPrayers();
 }
 
 /* ════════════════════════════════════════════════════════════════════
